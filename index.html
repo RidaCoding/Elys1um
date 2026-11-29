@@ -224,9 +224,30 @@ footer { padding-block: 80px 48px; }
   .console .sig { grid-column: 2; text-align: left; }
   .hero .wrap { padding-block: 96px 40px; }
 }
+/* Motion: soft reveals and hover states */
+.js-anim .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
+.js-anim .rv.in { opacity: 1; transform: none; }
+.hero h1, .hero .mantra, .hero .btns, .hero-meta { animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
+.hero .mantra { animation-delay: .25s; } .hero .btns { animation-delay: .45s; } .hero-meta { animation-delay: .1s; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
+.hero h1 .one { animation: pulse 3.2s ease-in-out infinite; }
+@keyframes pulse { 50% { text-shadow: 0 0 28px var(--accent); } }
+.glyph svg { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+.house:hover .glyph svg, .house:focus-visible .glyph svg { transform: rotate(60deg) scale(1.08); }
+.house { transition: background .4s, transform .4s; }
+.house:hover { transform: translateY(-4px); }
+.frag canvas { transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter 1.2s; }
+.frag:hover canvas { transform: scale(1.06); filter: brightness(1.25); }
+.btn { transition: border-color .2s, background .2s, color .2s, transform .2s; }
+.btn:hover { transform: translateY(-2px); }
+.step .node { animation: nodeGlow 4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 1s); }
+@keyframes nodeGlow { 0%, 70%, 100% { box-shadow: none; } 35% { box-shadow: 0 0 18px var(--accent); } }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  </style>
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js-anim .rv { opacity: 1; transform: none; }
+}
+</style>
 </head>
 <body>
 
@@ -532,7 +553,29 @@ footer { padding-block: 80px 48px; }
     g.addColorStop(1, 'rgba(5,6,11,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
+    // soft energy rings
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 3; i++) {
+      const p = ((t * 0.08 + i / 3) % 1);
+      ctx.strokeStyle = rgba(0.16 * (1 - p));
+      const r = 40 + p * W * 0.42;
+      ctx.beginPath(); ctx.ellipse(cx, cy, r, r * 0.3, 0, 0, Math.PI * 2); ctx.stroke();
+    }
 
+    // particles drifting toward the fracture
+    if (parts.length < 90) parts.push(spawn());
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      const dx = cx - p.x;
+      p.x += Math.sign(dx) * p.v * (1 + 2 / (Math.abs(dx) / 80 + 1));
+      p.y += Math.sin(t * 0.8 + i) * 0.15;
+      if (Math.abs(dx) < 8) p.life -= 0.06;
+      ctx.fillStyle = rgba(Math.min(1, Math.abs(dx) / 60) * 0.6 * p.life);
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 0.7, 0, Math.PI * 2); ctx.fill();
+      if (p.life <= 0) parts[i] = spawn();
+    }
+
+    // the fracture
     const top = H * 0.04, len = H * 0.86, amp = Math.min(W, 900);
     const pts = crack.map(c => [cx + (c.x + Math.sin(t * 1.7 + c.j) * 0.0016) * amp, top + c.y * len]);
     const stroke = (w, col, blur) => {
@@ -582,6 +625,21 @@ footer { padding-block: 80px 48px; }
   document.querySelector('.houses').addEventListener('mouseleave', () => activate(null));
 
 
+
+  /* ---------- Reveal on scroll (content stays visible without JS) ---------- */
+  document.querySelectorAll('.step').forEach((el, i) => el.style.setProperty('--i', i));
+  if (!reduce && 'IntersectionObserver' in window) {
+    const els = document.querySelectorAll('section.block h2, .negations, .manifest-side, .origin > div, .house, .step, .cycle > *, .channel, .frag, .foot-mantra, .houses-head p');
+    const vh = window.innerHeight;
+    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+    els.forEach(el => {
+      if (el.getBoundingClientRect().top < vh) return; // already on screen: leave as is
+      const sib = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
+      el.style.setProperty('--d', (Math.min(sib, 4) * 0.08) + 's');
+      el.classList.add('rv'); io.observe(el);
+    });
+    document.documentElement.classList.add('js-anim');
+  }
 
   /* ---------- Fragments: abstract placeholders until photos arrive ---------- */
   document.querySelectorAll('.frag').forEach((f, n) => {

@@ -193,6 +193,18 @@ a.channel:hover { background: var(--panel); }
 .channel h3 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: 20px; overflow-wrap: anywhere; }
 .channel p { color: #c5c8db; font-size: 15px; }
 
+/* Événements passés */
+.past { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.past-item { --h: var(--accent); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(18px, 4vw, 48px); align-items: center; padding-block: 24px; border-bottom: 1px solid var(--line); }
+.past-item[data-house="aether"] { --h: var(--aether); }
+.past-item[data-house="solaris"] { --h: var(--solaris); }
+.past-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.past-item > div { grid-column: 2; display: grid; gap: 8px; }
+.past-item time { color: var(--h); font-weight: 500; }
+.past-item h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(20px, 3vw, 34px); line-height: 1.15; overflow-wrap: anywhere; }
+.past-item p { color: #c5c8db; max-width: 60ch; }
+.past-item .past-place { color: var(--text); font-weight: 400; }
+
 /* Fragments : photos des soirées */
 .album { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; margin-bottom: 20px; }
 .album h3 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: clamp(20px, 2.4vw, 28px); }
@@ -253,6 +265,7 @@ footer { padding-block: 80px 48px; }
   .console li { grid-template-columns: 56px minmax(0, 1fr); }
   .console .sig { grid-column: 2; text-align: left; }
   .hero .wrap { padding-block: 96px 40px; }
+  .past-item { grid-template-columns: 104px minmax(0, 1fr); align-items: start; }
   .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .shots a:first-child { grid-column: 1 / -1; }
   .shots a:nth-child(n+4) { aspect-ratio: 1; }
@@ -510,6 +523,50 @@ footer { padding-block: 80px 48px; }
     </div>
   </section>
 
+  <!-- Événements passés : le plus récent en premier -->
+  <section class="block" id="passes">
+    <div class="wrap">
+      <div class="eyebrow mono"><b>//</b> Événements passés</div>
+      <h2>Les portails déjà traversés.</h2>
+      <ol class="past">
+        <li class="past-item" data-house="aether">
+          <img src="/images/aethercore-2026-11-14/performance-1-s.jpg" width="600" height="900" loading="lazy" alt="Performeuse avec des balles lumineuses pendant AETHERCORE">
+          <div>
+            <time datetime="2026-11-14">14 novembre 2026</time>
+            <h3>AETHERCORE</h3>
+            <p class="past-place">029 Ourcq, Paris · Complet</p>
+            <p>SAPHIRELEFLEUR, MAYA GORA, ZAZA, DARKITTEN, K0UCI, UNREALITY<br><a href="#fragments">Voir les photos</a></p>
+          </div>
+        </li>
+        <li class="past-item" data-house="solaris">
+          <img src="/images/solaris-2026-09-04.jpg" width="708" height="1000" loading="lazy" alt="Affiche SOLARIS du 4 septembre 2026 au Klub, éclipse orange sur fond noir">
+          <div>
+            <time datetime="2026-09-04">4 septembre 2026</time>
+            <h3>SOLARIS × Eclectic</h3>
+            <p class="past-place">Le Klub, Paris</p>
+            <p>Deux scènes : trance et hard bounce, groove et hard groove</p>
+          </div>
+        </li>
+        <li class="past-item" data-house="solaris">
+          <img src="/images/solaris-2026-07-10.jpg" width="720" height="900" loading="lazy" alt="Affiche SOLARIS du 10 juillet 2026, silhouettes dansant dans une lumière orange">
+          <div>
+            <time datetime="2026-07-10">10 juillet 2026</time>
+            <h3>SOLARIS : Invocation</h3>
+            <p class="past-place">Open air, lieu secret</p>
+            <p>NAP-A-LM, ALLIGALY, FANIBARDS, LUNATIXX, KILLOVERJOY, ADVM et un secret guest</p>
+          </div>
+        </li>
+        <li class="past-item" data-house="aether">
+          <div>
+            <time datetime="2026-04">Avril 2026</time>
+            <h3>AETHERCORE</h3>
+            <p class="past-place">Open air</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <section class="block" id="fragments">
     <div class="wrap">
       <div class="eyebrow mono"><b>//</b> Fragments</div>
@@ -714,7 +771,7 @@ footer { padding-block: 80px 48px; }
   /* ---------- Reveal on scroll (content stays visible without JS) ---------- */
   document.querySelectorAll('.step').forEach((el, i) => el.style.setProperty('--i', i));
   if (!reduce && 'IntersectionObserver' in window) {
-    const els = document.querySelectorAll('section.block h2, .negations, .manifest-side, .origin > div, .house, .step, .cycle > *, .channel, .foot-mantra, .houses-head p');
+    const els = document.querySelectorAll('section.block h2, .negations, .manifest-side, .origin > div, .house, .step, .cycle > *, .channel, .past-item, .foot-mantra, .houses-head p');
     const vh = window.innerHeight;
     const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
     els.forEach(el => {

@@ -19,12 +19,12 @@
   --line: rgba(196, 204, 255, 0.12);
   --line-strong: rgba(196, 204, 255, 0.26);
   --text: #e9eaf4;
-  --muted: #8d91ab;
-  --core: #e4ddff;
-  --accent: #b9a8ff;          /* the system's own light; each Maison overrides it */
-  --aether: #ff3045;
-  --mycelium: #38e3c4;
-  --solaris: #ffc24a;
+  --muted: #9a9cc4;
+  --core: #d3c0ff;
+  --accent: #a47dff;          /* the system's own light; each Maison overrides it */
+  --aether: #ff2f4e;
+  --mycelium: #1ff0c8;
+  --solaris: #ffb81f;
 
   --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
   --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -113,6 +113,15 @@ section.block { padding-block: clamp(72px, 11vw, 140px); border-bottom: 1px soli
 h2 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: clamp(30px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
 p { margin: 0; }
 
+/* Halos de couleur : chaque section prend la lumière d'une Maison */
+section.block { --glow: var(--accent); --gx: 100%; background: radial-gradient(ellipse 60% 520px at var(--gx) 0, color-mix(in srgb, var(--glow) 20%, transparent), transparent) no-repeat; }
+#agenda { --glow: var(--solaris); }
+#maisons { --gx: 50%; }
+#protocole { --glow: var(--mycelium); --gx: 0%; }
+#signal { --glow: var(--aether); }
+#passes { --glow: var(--solaris); --gx: 0%; }
+#contact { --glow: var(--mycelium); --gx: 0%; }
+
 /* Manifeste */
 .manifest { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
 .negations { font-family: var(--f-display); font-weight: 300; font-size: clamp(28px, 4.6vw, 58px); line-height: 1.08; margin: 0; }
@@ -137,12 +146,13 @@ p { margin: 0; }
   position: relative; background: var(--void); padding: 28px 24px 26px; display: grid; gap: 18px; align-content: start;
   cursor: default; transition: background .4s; overflow: hidden; outline: none;
 }
-.house::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, transparent, var(--h), transparent); opacity: 0; transform: scaleY(.3); transition: opacity .5s, transform .7s; }
+.house::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, transparent, var(--h), transparent); opacity: 0; pointer-events: none; transform: scaleY(.3); transition: opacity .5s, transform .7s; }
 .house:hover::before, .house:focus-visible::before, .house.on::before { opacity: .55; transform: scaleY(1); }
-.house:hover, .house:focus-visible, .house.on { background: color-mix(in srgb, var(--h) 7%, var(--void)); }
+.house { background: linear-gradient(to bottom, color-mix(in srgb, var(--h) 20%, var(--void)), color-mix(in srgb, var(--h) 5%, var(--void))); }
 .house[data-house="aether"] { --h: var(--aether); }
 .house[data-house="mycelium"] { --h: var(--mycelium); }
 .house[data-house="solaris"] { --h: var(--solaris); }
+.house:hover, .house:focus-visible, .house.on { background: linear-gradient(to bottom, color-mix(in srgb, var(--h) 32%, var(--void)), color-mix(in srgb, var(--h) 12%, var(--void))); }
 .house .idx { display: flex; justify-content: space-between; color: var(--muted); position: relative; }
 .house .idx b { color: var(--h); font-weight: 600; }
 .glyph { width: 64px; height: 64px; position: relative; }
@@ -152,12 +162,16 @@ p { margin: 0; }
 .house .sub { color: var(--h); margin-top: -10px; position: relative; }
 .house .def { color: #c5c8db; font-size: 15px; position: relative; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; position: relative; }
+.house .chips span { border-color: color-mix(in srgb, var(--h) 55%, transparent); }
 .chips span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; padding: 4px 8px; border: 1px solid var(--line-strong); color: var(--text); }
 .house dl { margin: 0; display: grid; gap: 4px; position: relative; border-top: 1px solid var(--line); padding-top: 14px; }
 .house dt { color: var(--muted); }
 .house dd { margin: 0; font-size: 14px; }
 .narrative { margin-top: 28px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; }
 .narrative span b { color: var(--text); font-weight: 400; }
+.narrative span:nth-child(1) b { color: var(--aether); }
+.narrative span:nth-child(3) b { color: var(--mycelium); }
+.narrative span:nth-child(5) b { color: var(--solaris); }
 
 /* Protocole */
 .protocol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 56px; position: relative; }
@@ -646,6 +660,8 @@ footer { padding-block: 80px 48px; }
   const ctx = cv.getContext('2d');
   let W = 0, H = 0, dpr = 1, crack = [], branches = [], parts = [], t0 = performance.now();
 
+  // les particules portent les couleurs des trois Maisons
+  const TINTS = Object.values(HOUSES).map(h => hexToRgb(h.color).join(','));
   function rnd(a, b) { return a + Math.random() * (b - a); }
   function buildCrack() {
     crack = [];
@@ -677,7 +693,7 @@ footer { padding-block: 80px 48px; }
   }
   function spawn() {
     const side = Math.random() < 0.5 ? -1 : 1;
-    return { x: W / 2 + side * rnd(W * 0.08, W * 0.55), y: rnd(0, H), v: rnd(0.15, 0.6), life: 1, s: rnd(0.6, 1.8) };
+    return { x: W / 2 + side * rnd(W * 0.08, W * 0.55), y: rnd(0, H), v: rnd(0.15, 0.6), life: 1, s: rnd(0.8, 2.2), c: TINTS[Math.floor(Math.random() * TINTS.length)] };
   }
 
   function frame(now) {
@@ -690,8 +706,8 @@ footer { padding-block: 80px 48px; }
 
     // radial core glow
     const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.55);
-    g.addColorStop(0, rgba(0.28 * open));
-    g.addColorStop(0.35, rgba(0.07));
+    g.addColorStop(0, rgba(0.42 * open));
+    g.addColorStop(0.35, rgba(0.13));
     g.addColorStop(1, 'rgba(5,6,11,0)');
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
 
@@ -699,7 +715,7 @@ footer { padding-block: 80px 48px; }
     ctx.lineWidth = 1;
     for (let i = 0; i < 3; i++) {
       const p = ((t * 0.08 + i / 3) % 1);
-      ctx.strokeStyle = rgba(0.16 * (1 - p));
+      ctx.strokeStyle = rgba(0.28 * (1 - p));
       const r = 40 + p * W * 0.42;
       ctx.beginPath(); ctx.ellipse(cx, cy, r, r * 0.3, 0, 0, Math.PI * 2); ctx.stroke();
     }
@@ -712,7 +728,7 @@ footer { padding-block: 80px 48px; }
       p.x += Math.sign(dx) * p.v * (1 + 2 / (Math.abs(dx) / 80 + 1));
       p.y += Math.sin(t * 0.8 + i) * 0.15;
       if (Math.abs(dx) < 8) p.life -= 0.06;
-      ctx.fillStyle = rgba(Math.min(1, Math.abs(dx) / 60) * 0.6 * p.life);
+      ctx.fillStyle = `rgba(${p.c},${Math.max(0, Math.min(1, Math.abs(dx) / 60) * 0.85 * p.life)})`;
       ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 0.7, 0, Math.PI * 2); ctx.fill();
       if (p.life <= 0) parts[i] = spawn();
     }

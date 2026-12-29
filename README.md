@@ -1,4 +1,4 @@
-# Site ΞLYS1UM Collective
+# Site Elysium Collective
 
 Site statique d'une page : tout est dans `index.html`.
 
@@ -8,3 +8,4 @@ Site statique d'une page : tout est dans `index.html`.
 - Page de liens pour la bio Instagram : `links/index.html`, en ligne sur `/links/`. Mettre à jour le lien Shotgun à chaque nouvel événement.
 - Prochain événement : section `#agenda` de `index.html` et bouton de l’accueil, affiche dans `images/`. À mettre à jour en même temps que `/links/`.
 - Événements passés : section `#passes` de `index.html`, le plus récent en premier. Y déplacer chaque soirée une fois terminée.
+- Direction artistique : suit « Elysium / The Core Bible ». Le logo est `images/da/elysium-logo.svg` : ne jamais le recomposer au clavier ni remplacer son E par « Ξ ». Dans les textes, écrire « Elysium ».

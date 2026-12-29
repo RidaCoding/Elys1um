@@ -3,365 +3,272 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ΞLYS1UM Collective</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="ΞLYS1UM, collectif de musique électronique à Paris. We open portals. You cross them.">
+<title>Elysium Collective</title>
+<meta name="description" content="Elysium, collectif de musique électronique à Paris. Un Core, trois Maisons : Aethercore, Mycelium, Solaris. We open portals. You cross them.">
+<meta name="theme-color" content="#101318">
+<link rel="icon" type="image/svg+xml" href="/images/da/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=IBM+Plex+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Inter:ital,wght@1,800&display=swap">
 <style>
-/* Layout: one vertical "traversée". A luminous fracture runs through the hero, then the page reads
-   like a system console: manifesto, the three Maisons, how an event unfolds, where to follow us. */
+/* Direction artistique : « Elysium / The Core Bible ».
+   Marque mère : graphite, blanc, métal. Chaque Maison a sa palette ET sa forme :
+   Aethercore = angles et magma, Mycelium = courbes et iris, Solaris = crème, orange et chrome. */
 :root {
-  --void: #05060b;
-  --deep: #0a0c15;
-  --panel: #0f1220;
-  --line: rgba(196, 204, 255, 0.12);
-  --line-strong: rgba(196, 204, 255, 0.26);
-  --text: #e9eaf4;
-  --muted: #9a9cc4;
-  --core: #d3c0ff;
-  --accent: #a47dff;          /* the system's own light; each Maison overrides it */
-  --aether: #ff2f4e;
-  --mycelium: #1ff0c8;
-  --solaris: #ffb81f;
-
-  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
-  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-
-  --gutter-l: max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r: max(16px, env(safe-area-inset-right, 0px));
-  --maxw: 1180px;
+  --ink: #101318; --deep: #0b0d11; --panel: #181c23;
+  --line: rgba(201,204,212,.16); --line-strong: rgba(201,204,212,.4);
+  --text: #f3f3f5; --soft: #c9ccd4; --muted: #a3a7b2;
+  --aether: #e8676a; --aether-deep: #7f151e; --magma: #c33836; --aether-ink: #141217;
+  --iris: #af82ec; --violet: #6441a8; --cyan: #63c7ce; --night: #17142a;
+  --cream: #f1e5d6; --orange: #f1b374; --burnt: #c87742; --burnt-ink: #9a4d1c; --chrome: #bfc3ca; --solar-ink: #1b1714;
+  --f: "Lato", "Carlito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-slogan: "Inter", "Lato", system-ui, sans-serif;
+  --f-mono: "DejaVu Sans Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --gl: max(20px, env(safe-area-inset-left, 0px)); --gr: max(20px, env(safe-area-inset-right, 0px));
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--void); }
-body {
-  background: var(--void);
-  color: var(--text);
-  font-family: var(--f-body);
-  font-size: 16px;
-  line-height: 1.6;
-  font-weight: 300;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
-::selection { background: var(--accent); color: var(--void); }
+html { scroll-behavior: smooth; scroll-padding-top: 64px; background: var(--ink); }
+body { margin: 0; background: var(--ink); color: var(--text); font: 400 17px/1.6 var(--f); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+::selection { background: var(--text); color: var(--ink); }
 a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-
-.wrap {
-  max-width: var(--maxw);
-  margin-inline: auto;
-  padding-left: var(--gutter-l);
-  padding-right: var(--gutter-r);
-}
-.mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
-
-/* ---------- Wordmark: the Ξ is drawn, never left to font fallback ---------- */
-.mark { display: inline-flex; align-items: center; gap: 0.08em; font-family: var(--f-display); font-weight: 800; letter-spacing: 0.04em; line-height: 1; text-decoration: none; }
-.xi { display: inline-flex; flex-direction: column; justify-content: space-between; width: 0.72em; height: 0.72em; margin-right: 0.04em; }
-.xi i { display: block; height: 0.12em; background: currentColor; }
-.xi i:nth-child(2) { margin-inline: 0.12em; }
-.mark .one { color: var(--accent); transition: color .6s; }
-
-/* ---------- Header ---------- */
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--void); }
-.top {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
-  background: linear-gradient(to bottom, rgba(5,6,11,.92), rgba(5,6,11,.62));
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--line);
-}
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 62px; }
-.top .mark { font-size: 20px; }
-.top nav { display: flex; gap: 28px; }
-.top nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
-.top nav a:hover { color: var(--text); }
-.status { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); white-space: nowrap; }
-.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: blink 1.6s steps(2, jump-none) infinite; }
-@keyframes blink { 50% { opacity: .25; } }
-
-/* ---------- Hero ---------- */
-.hero { position: relative; min-height: clamp(580px, 88vh, 900px); display: grid; align-items: end; overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--line); }
-#breach { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; display: block; }
-.hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(5,6,11,.55) 75%, var(--void) 100%) ; }
-.hero .wrap { width: 100%; padding-block: 120px 56px; display: grid; gap: 28px; }
-.hero-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; color: var(--muted); }
-.hero h1 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(44px, 11vw, 168px); line-height: .9; letter-spacing: -0.01em; }
-.hero h1 .mark { font-size: 1em; }
-.mantra { margin: 0; font-family: var(--f-display); font-weight: 300; font-size: clamp(20px, 3vw, 34px); line-height: 1.2; max-width: 22ch; text-wrap: balance; }
-.mantra b { font-weight: 500; color: var(--accent); transition: color .6s; }
-.hero-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-.lede { margin: 0; max-width: 46ch; color: #c5c8db; }
-.btns { display: flex; flex-wrap: wrap; gap: 12px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px; text-decoration: none; border: 1px solid var(--line-strong); color: var(--text); background: rgba(10,12,21,.5); transition: border-color .2s, background .2s, color .2s; }
-.btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--void); font-weight: 600; }
-.btn.primary:hover { background: var(--core); border-color: var(--core); }
-.btn svg { width: 16px; height: 16px; }
-
-/* ---------- Ticker ---------- */
-
-/* ---------- Sections ---------- */
-section.block { padding-block: clamp(72px, 11vw, 140px); border-bottom: 1px solid var(--line); position: relative; }
-.eyebrow { display: flex; align-items: center; gap: 14px; color: var(--muted); margin-bottom: 36px; }
-.eyebrow::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.eyebrow b { color: var(--accent); font-weight: 600; transition: color .6s; }
-h2 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: clamp(30px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.01em; text-wrap: balance; }
+a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 p { margin: 0; }
+h1, h2, h3 { margin: 0; font-weight: 900; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(34px, 5vw, 60px); letter-spacing: -.01em; }
+.wrap { max-width: 1180px; margin-inline: auto; padding-inline: var(--gl) var(--gr); }
+section { padding-block: clamp(72px, 10vw, 128px); }
+.lead { color: var(--soft); max-width: 56ch; font-size: 19px; }
+.head { display: grid; gap: 18px; margin-bottom: clamp(36px, 5vw, 60px); }
+.slogan { font-family: var(--f-slogan); font-style: italic; font-weight: 800; letter-spacing: -.02em; line-height: 1.15; }
 
-/* Halos de couleur : chaque section prend la lumière d'une Maison */
-section.block { --glow: var(--accent); --gx: 100%; background: radial-gradient(ellipse 60% 520px at var(--gx) 0, color-mix(in srgb, var(--glow) 20%, transparent), transparent) no-repeat; }
-#agenda { --glow: var(--solaris); }
-#maisons { --gx: 50%; }
-#protocole { --glow: var(--mycelium); --gx: 0%; }
-#signal { --glow: var(--aether); }
-#passes { --glow: var(--solaris); --gx: 0%; }
-#contact { --glow: var(--mycelium); --gx: 0%; }
+.top { position: sticky; top: 0; z-index: 9; padding-top: env(safe-area-inset-top, 0px); background: rgba(16,19,24,.94); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 62px; }
+.top .logo { width: 138px; height: auto; display: block; }
+.top nav { display: flex; gap: 26px; }
+.top nav a { text-decoration: none; color: var(--soft); font-size: 15px; font-weight: 700; }
+.top nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; }
+
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 14px 22px; font-weight: 900; text-decoration: none; border: 1px solid var(--line-strong); transition: background .2s, color .2s, border-color .2s; }
+.btn:hover { background: var(--text); border-color: var(--text); color: var(--ink); }
+.btn.solar { background: var(--orange); border-color: var(--orange); color: var(--solar-ink); }
+.btn.solar:hover { background: var(--cream); border-color: var(--cream); }
+
+/* Accueil : le Core */
+.hero { padding-block: clamp(28px, 4vw, 56px); border-bottom: 1px solid var(--line); overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; min-height: min(78vh, 760px); }
+.hero-text { display: grid; gap: 26px; }
+.hero h1 .logo { display: block; width: 100%; max-width: 560px; height: auto; }
+.mantra { font-size: clamp(26px, 3.2vw, 42px); }
+.core { display: block; width: 100%; max-width: 620px; margin-inline: auto; height: auto; overflow: visible; }
+.core text { font: 700 14px var(--f); text-anchor: middle; paint-order: stroke; stroke: var(--ink); stroke-width: 8px; }
+.core a circle { transition: stroke-width .2s; }
+.core a:hover circle, .core a:focus-visible circle { stroke-width: 5; }
+.reactor { animation: pulse 6s ease-in-out infinite; }
+@keyframes pulse { 50% { stroke: #fff; filter: drop-shadow(0 0 10px rgba(255,255,255,.35)); } }
+
+/* Prochain événement : aplat crème, DA Solaris */
+.event { background: var(--cream); color: var(--solar-ink); }
+.event-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
+.event-poster img { display: block; width: 100%; height: auto; }
+.event-info { display: grid; gap: 20px; }
+.event h2 { font-size: clamp(52px, 8.5vw, 112px); letter-spacing: -.035em; line-height: .95; color: var(--burnt-ink); }
+.event-when { font-weight: 900; font-size: clamp(20px, 2.2vw, 27px); line-height: 1.35; }
+.event-text { max-width: 54ch; }
+.event .slogan { font-size: clamp(20px, 2.2vw, 28px); }
+.lineup { list-style: none; margin: 0; padding: 14px 0; display: flex; flex-wrap: wrap; gap: 2px 24px; font-weight: 900; font-size: clamp(19px, 1.9vw, 23px); border-block: 1px solid rgba(27,23,20,.3); }
+.lineup a { display: inline-block; padding-block: 6px; text-decoration-color: var(--burnt); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.lineup a:hover { color: var(--burnt-ink); }
+.event .btn { background: var(--solar-ink); border-color: var(--solar-ink); color: var(--cream); }
+.event .btn:hover { background: var(--burnt-ink); border-color: var(--burnt-ink); }
 
 /* Manifeste */
-.manifest { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
-.negations { font-family: var(--f-display); font-weight: 300; font-size: clamp(28px, 4.6vw, 58px); line-height: 1.08; margin: 0; }
-.negations span { display: block; color: var(--muted); }
-.negations s { text-decoration-thickness: 2px; text-decoration-color: var(--accent); }
-.negations strong { display: block; font-weight: 800; color: var(--text); margin-top: .25em; }
-.manifest-side { display: grid; gap: 22px; color: #c5c8db; max-width: 52ch; }
-.manifest-side .call { font-family: var(--f-mono); font-size: 14px; line-height: 2; color: var(--text); border-left: 1px solid var(--accent); padding-left: 18px; }
-
-/* Origine */
-.origin { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 56px; }
-.origin > div { background: var(--void); padding: 28px; display: grid; gap: 12px; align-content: start; }
-.origin h3 { margin: 0; font-family: var(--f-mono); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); transition: color .6s; }
-.origin p { color: #c5c8db; font-size: 15px; }
-
-/* Maisons */
-.houses-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); gap: 32px; align-items: end; margin-bottom: 48px; }
-.houses-head p { color: #c5c8db; max-width: 48ch; }
-.houses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.house {
-  --h: var(--accent);
-  position: relative; background: var(--void); padding: 28px 24px 26px; display: grid; gap: 18px; align-content: start;
-  cursor: default; transition: background .4s; overflow: hidden; outline: none;
-}
-.house::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, transparent, var(--h), transparent); opacity: 0; pointer-events: none; transform: scaleY(.3); transition: opacity .5s, transform .7s; }
-.house:hover::before, .house:focus-visible::before, .house.on::before { opacity: .55; transform: scaleY(1); }
-.house { background: linear-gradient(to bottom, color-mix(in srgb, var(--h) 20%, var(--void)), color-mix(in srgb, var(--h) 5%, var(--void))); }
-.house[data-house="aether"] { --h: var(--aether); }
-.house[data-house="mycelium"] { --h: var(--mycelium); }
-.house[data-house="solaris"] { --h: var(--solaris); }
-.house:hover, .house:focus-visible, .house.on { background: linear-gradient(to bottom, color-mix(in srgb, var(--h) 32%, var(--void)), color-mix(in srgb, var(--h) 12%, var(--void))); }
-.house .idx { display: flex; justify-content: space-between; color: var(--muted); position: relative; }
-.house .idx b { color: var(--h); font-weight: 600; }
-.glyph { width: 64px; height: 64px; position: relative; }
-.glyph svg { width: 100%; height: 100%; overflow: visible; }
-.glyph svg * { fill: none; stroke: var(--h); stroke-width: 1.4; }
-.house h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(19px, 1.9vw, 24px); letter-spacing: .02em; position: relative; overflow-wrap: anywhere; }
-.house .sub { color: var(--h); margin-top: -10px; position: relative; }
-.house .def { color: #c5c8db; font-size: 15px; position: relative; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; position: relative; }
-.house .chips span { border-color: color-mix(in srgb, var(--h) 55%, transparent); }
-.chips span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .06em; padding: 4px 8px; border: 1px solid var(--line-strong); color: var(--text); }
-.house dl { margin: 0; display: grid; gap: 4px; position: relative; border-top: 1px solid var(--line); padding-top: 14px; }
-.house dt { color: var(--muted); }
-.house dd { margin: 0; font-size: 14px; }
-.narrative { margin-top: 28px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px 18px; }
-.narrative span b { color: var(--text); font-weight: 400; }
-.narrative span:nth-child(1) b { color: var(--aether); }
-.narrative span:nth-child(3) b { color: var(--mycelium); }
-.narrative span:nth-child(5) b { color: var(--solaris); }
+.manifest { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(36px, 6vw, 96px); align-items: end; }
+.manifest h2 { font-size: clamp(32px, 4.6vw, 58px); line-height: 1.16; }
+.manifest h2 span { display: block; color: var(--muted); }
+.manifest-side { display: grid; gap: 20px; color: var(--soft); }
+.manifest-side .slogan { color: var(--text); font-size: 24px; }
+.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(48px, 7vw, 88px); border-top: 1px solid var(--line-strong); }
+.trio > div { padding: 24px 28px 0 0; display: grid; gap: 8px; align-content: start; }
+.trio h3 { font-size: 21px; }
+.trio p { color: var(--soft); }
 
 /* Protocole */
-.protocol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 56px; position: relative; }
-.protocol::before { content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 1px; background: linear-gradient(to right, var(--accent), var(--line-strong) 40%, var(--line-strong) 70%, transparent); }
-.step { position: relative; padding-right: 28px; display: grid; gap: 12px; align-content: start; }
-.step .node { width: 19px; height: 19px; border: 1px solid var(--accent); background: var(--void); transform: rotate(45deg); position: relative; transition: border-color .6s; }
-.step .node::after { content: ""; position: absolute; inset: 5px; background: var(--accent); transition: background .6s; }
-.step .k { color: var(--muted); margin-top: 14px; }
-.step h3 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: 22px; }
-.step p { color: #c5c8db; font-size: 15px; max-width: 30ch; }
+.system { background: var(--deep); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 40px; }
+.steps li { display: grid; gap: 8px; align-content: start; padding-top: 20px; border-top: 1px solid var(--line-strong); position: relative; }
+.steps li::before { content: ""; position: absolute; left: 0; top: -6px; width: 11px; height: 11px; border-radius: 50%; background: var(--text); }
+.steps b { font: 400 14px var(--f-mono); color: var(--muted); }
+.steps h3 { font-size: 23px; }
+.steps p { color: var(--soft); max-width: 38ch; }
+.cycle { margin-top: clamp(56px, 8vw, 96px); display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(28px, 6vw, 80px); }
+.cycle h3 { font-size: 27px; margin-bottom: 12px; }
+.cycle > div p { color: var(--soft); max-width: 40ch; }
+.cycle ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.cycle li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 18px; align-items: baseline; padding-block: 13px; border-bottom: 1px solid var(--line); }
+.cycle li > b { font-variant-numeric: tabular-nums; }
+.cycle small { display: block; font-size: 15px; color: var(--muted); }
+.cycle i { font: 400 12px var(--f-mono); color: var(--muted); }
 
-.cycle { margin-top: 80px; display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 80px); }
-.cycle h3 { margin: 0 0 12px; font-family: var(--f-display); font-weight: 500; font-size: 26px; }
-.cycle > div:first-child p { color: #c5c8db; max-width: 40ch; }
-.console { border: 1px solid var(--line-strong); background: var(--deep); font-family: var(--f-mono); font-size: 13px; }
-.console-bar { display: flex; justify-content: space-between; padding: 10px 16px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .14em; }
-.console ol { list-style: none; margin: 0; padding: 8px 0; }
-.console li { display: grid; grid-template-columns: 70px minmax(0, 1fr) auto; gap: 16px; padding: 12px 16px; align-items: baseline; border-bottom: 1px dashed var(--line); }
-.console li:last-child { border-bottom: 0; }
-.console .t { color: var(--accent); font-variant-numeric: tabular-nums; transition: color .6s; }
-.console .what { color: var(--text); }
-.console .what small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
-.console .sig { color: var(--muted); font-size: 11px; letter-spacing: .1em; text-align: right; }
+/* Maisons : trois matières, trois formes */
+.houses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.house { display: flex; flex-direction: column; overflow: hidden; scroll-margin-top: 84px; }
+.house img { display: block; width: 100%; height: 250px; object-fit: cover; }
+.house-body { padding: 26px 26px 32px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+.house h3 { font-size: clamp(27px, 2.8vw, 36px); }
+.house .state { font-weight: 700; margin-top: -8px; }
+.house .slogan { margin-top: auto; padding-top: 14px; font-size: 20px; }
+.house dl { margin: 0; font-size: 16px; }
+.house dt { font-weight: 900; }
+.house dd { margin: 0; }
+#aethercore { background: linear-gradient(#4a1219, #251216 75%); clip-path: polygon(0 0, calc(100% - 44px) 0, 100% 44px, 100% 100%, 44px 100%, 0 calc(100% - 44px)); }
+#aethercore img { clip-path: polygon(0 0, 100% 0, 100% 66%, 62% 100%, 48% 82%, 0 100%); }
+#aethercore h3, #aethercore .state { color: var(--aether); }
+#aethercore .house-body { padding-bottom: 44px; padding-left: 30px; }
+#mycelium { background: linear-gradient(#2b1f55, var(--night) 70%); border-radius: 44px; }
+#mycelium img { border-radius: 0 0 50% 50% / 0 0 22% 22%; }
+#mycelium h3 { color: var(--iris); }
+#mycelium .state { color: var(--cyan); }
+#solaris { background: var(--cream); color: var(--solar-ink); }
+#solaris h3, #solaris .state { color: var(--burnt-ink); }
+#solaris img { object-position: 52% 50%; border-bottom: 8px solid; border-image: linear-gradient(90deg, #8f949d, #f4f5f7 30%, #a5aab3 55%, #fff 75%, #8f949d) 1; }
+.houses-end { margin-top: 36px; font-size: clamp(20px, 2.4vw, 28px); }
 
-/* Signal / prochaine activation */
-.signal.solo { grid-template-columns: minmax(0, 1fr); }
-.signal { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+/* Engagements */
+.values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 40px; margin: 0; }
+.values dt { font-weight: 900; font-size: 20px; }
+.values dd { margin: 4px 0 0; color: var(--soft); }
 
-.channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 64px; }
-.channel { background: var(--void); padding: 26px; display: grid; gap: 10px; align-content: start; text-decoration: none; transition: background .3s; }
-a.channel:hover { background: var(--panel); }
-.channel .mono { color: var(--accent); transition: color .6s; }
-.channel h3 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: 20px; overflow-wrap: anywhere; }
-.channel p { color: #c5c8db; font-size: 15px; }
-
-/* Événements passés */
-.past { list-style: none; margin: 48px 0 0; padding: 0; border-top: 1px solid var(--line); }
-.past-item { --h: var(--accent); display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(18px, 4vw, 48px); align-items: center; padding-block: 24px; border-bottom: 1px solid var(--line); }
-.past-item[data-house="aether"] { --h: var(--aether); }
-.past-item[data-house="solaris"] { --h: var(--solaris); }
+/* Suivre, passé, photos */
+.channels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.channel { padding: 26px; display: grid; gap: 6px; align-content: start; background: var(--panel); text-decoration: none; }
+a.channel:hover { background: #232832; }
+.channel h3 { font-size: 23px; overflow-wrap: anywhere; }
+.channel p { color: var(--soft); }
+.past { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.past-item { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: clamp(18px, 4vw, 48px); align-items: center; padding-block: 24px; border-bottom: 1px solid var(--line); }
 .past-item img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.past-item > div { grid-column: 2; display: grid; gap: 8px; }
-.past-item time { color: var(--h); font-weight: 500; }
-.past-item h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: clamp(20px, 3vw, 34px); line-height: 1.15; overflow-wrap: anywhere; }
-.past-item p { color: #c5c8db; max-width: 60ch; }
-.past-item .past-place { color: var(--text); font-weight: 400; }
-
-/* Fragments : photos des soirées */
-.album { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; margin-bottom: 20px; }
-.album h3 { margin: 0; font-family: var(--f-display); font-weight: 500; font-size: clamp(20px, 2.4vw, 28px); }
-.album p { color: #c5c8db; }
+.past-item > div { grid-column: 2; display: grid; gap: 6px; }
+.past-item time { font-weight: 700; color: var(--aether); }
+.past-item[data-house="solaris"] time { color: var(--orange); }
+.past-item h3 { font-size: clamp(22px, 3vw, 34px); overflow-wrap: anywhere; }
+.past-item p { color: var(--soft); max-width: 60ch; }
+.past-item .past-place { color: var(--text); font-weight: 700; }
+.album { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; align-items: baseline; margin-bottom: 20px; }
+.album h3 { font-size: 27px; color: var(--aether); }
 .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .shots a { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--deep); }
 .shots a:nth-child(-n+3) { aspect-ratio: 4 / 5; }
-.shots img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.shots a:hover img { transform: scale(1.04); }
-.shots span { position: absolute; inset: auto 0 0; padding: 32px 12px 10px; font-size: 13px; line-height: 1.35; color: var(--text); background: linear-gradient(transparent, rgba(5,6,11,.85)); overflow-wrap: anywhere; }
+.shots img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shots span { position: absolute; inset: auto 0 0; padding: 34px 12px 10px; font-size: 14px; line-height: 1.35; color: #fff; background: linear-gradient(transparent, rgba(11,13,17,.88)); overflow-wrap: anywhere; }
 .viewer { border: 0; padding: 0; margin: auto; background: none; color: var(--text); max-width: 100vw; max-height: 100dvh; }
-.viewer::backdrop { background: rgba(5,6,11,.94); }
+.viewer::backdrop { background: rgba(11,13,17,.95); }
 .viewer img { display: block; max-width: 94vw; max-height: 82dvh; margin: auto; }
 .viewer div { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 12px; }
-.viewer button { font: inherit; font-weight: 500; color: var(--text); background: var(--panel); border: 1px solid var(--line-strong); padding: 10px 18px; cursor: pointer; }
+.viewer button { font: 700 16px var(--f); color: var(--text); background: var(--panel); border: 1px solid var(--line-strong); padding: 10px 18px; cursor: pointer; }
+.contact { display: grid; gap: 22px; justify-items: start; }
+.mail { font-weight: 900; font-size: clamp(20px, 3.4vw, 40px); line-height: 1.25; text-decoration-thickness: 2px; text-underline-offset: 8px; max-width: 100%; overflow-wrap: anywhere; }
 
-/* Prochain événement */
-.event { --accent: var(--solaris); }
-.event-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(28px, 6vw, 80px); align-items: center; }
-.event-poster { display: block; }
-.event-poster img { display: block; width: 100%; height: auto; }
-.event-info { display: grid; gap: 20px; }
-.event-info h2 { font-weight: 800; font-size: clamp(38px, 6vw, 76px); color: var(--solaris); }
-.event-when { font-family: var(--f-display); font-weight: 500; font-size: clamp(18px, 2vw, 24px); line-height: 1.4; }
-.event-text { color: #c5c8db; max-width: 52ch; }
-.lineup { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 24px; font-family: var(--f-display); font-weight: 500; font-size: clamp(17px, 1.8vw, 21px); }
-.lineup a { display: inline-block; padding-block: 6px; text-decoration-color: var(--line-strong); text-decoration-thickness: 1px; text-underline-offset: 6px; }
-.lineup a:hover { color: var(--solaris); }
-.btn.solaris { background: var(--solaris); border-color: var(--solaris); }
+/* Fermeture : la brèche verticale */
+footer { background: var(--deep); overflow: hidden; }
+.close { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center; padding-top: clamp(64px, 9vw, 110px); }
+.close p { font-weight: 900; font-size: clamp(30px, 5.2vw, 66px); line-height: 1.12; letter-spacing: -.01em; }
+.close p span { color: var(--muted); }
+.breach { width: 100%; height: 420px; display: block; }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 28px; margin-top: 48px; padding-block: 26px calc(26px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line-strong); color: var(--soft); font-size: 15px; }
+.foot-row svg { width: 120px; height: auto; color: var(--text); }
 
-/* Contact */
-.contact { display: grid; gap: 28px; justify-items: start; }
-.contact > p { color: #c5c8db; max-width: 48ch; }
-.mail { font-family: var(--f-display); font-weight: 300; font-size: clamp(17px, 3.2vw, 38px); line-height: 1.25; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 8px; max-width: 100%; overflow-wrap: anywhere; transition: color .3s, border-color .6s; }
-.mail:hover { color: var(--accent); }
-
-/* Footer */
-footer { padding-block: 80px 48px; }
-.foot { display: grid; gap: 40px; }
-.foot-mantra { font-family: var(--f-display); font-weight: 800; font-size: clamp(32px, 7vw, 96px); line-height: .95; letter-spacing: -0.01em; }
-.foot-mantra span { color: var(--accent); transition: color .6s; }
-.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 24px; }
-
-
-/* ---------- Responsive ---------- */
-@media (max-width: 980px) {
-  .protocol { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 48px; }
-  .protocol::before { display: none; }
+@media (max-width: 960px) {
+  .houses { grid-template-columns: minmax(0, 1fr); }
+  .steps, .values { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 820px) {
   .top nav { display: none; }
-  .manifest, .houses-head, .cycle, .signal, .event-grid { grid-template-columns: minmax(0, 1fr); }
-  .origin, .channels { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap, .event-grid, .manifest, .cycle, .trio, .channels { grid-template-columns: minmax(0, 1fr); }
+  .hero .wrap { min-height: 0; }
+  .core { max-width: 430px; }
+  .trio { gap: 8px; }
+  .close { grid-template-columns: minmax(0, 1fr) 72px; }
 }
 @media (max-width: 560px) {
-  .houses, .protocol { grid-template-columns: minmax(0, 1fr); }
-  .status .label { display: none; }
-  .console li { grid-template-columns: 56px minmax(0, 1fr); }
-  .console .sig { grid-column: 2; text-align: left; }
-  .hero .wrap { padding-block: 96px 40px; }
+  .steps, .values { grid-template-columns: minmax(0, 1fr); }
+  .cycle li { grid-template-columns: 56px minmax(0, 1fr); }
+  .cycle i { grid-column: 2; }
   .past-item { grid-template-columns: 104px minmax(0, 1fr); align-items: start; }
   .shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .shots a:first-child { grid-column: 1 / -1; }
   .shots a:nth-child(n+4) { aspect-ratio: 1; }
+  .core text { font-size: 18px; }
 }
-/* Motion: soft reveals and hover states */
-.js-anim .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); transition-delay: var(--d, 0s); }
-.js-anim .rv.in { opacity: 1; transform: none; }
-.hero h1, .hero .mantra, .hero .btns, .hero-meta { animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
-.hero .mantra { animation-delay: .25s; } .hero .btns { animation-delay: .45s; } .hero-meta { animation-delay: .1s; }
-@keyframes rise { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
-.hero h1 .one { animation: pulse 3.2s ease-in-out infinite; }
-@keyframes pulse { 50% { text-shadow: 0 0 28px var(--accent); } }
-.glyph svg { transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
-.house:hover .glyph svg, .house:focus-visible .glyph svg { transform: rotate(60deg) scale(1.08); }
-.house { transition: background .4s, transform .4s; }
-.house:hover { transform: translateY(-4px); }
-.btn { transition: border-color .2s, background .2s, color .2s, transform .2s; }
-.btn:hover { transform: translateY(-2px); }
-.step .node { animation: nodeGlow 4s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 1s); }
-@keyframes nodeGlow { 0%, 70%, 100% { box-shadow: none; } 35% { box-shadow: 0 0 18px var(--accent); } }
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js-anim .rv { opacity: 1; transform: none; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
-
-
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="ΞLYS1UM, accueil"><span class="xi" aria-hidden="true"><i></i><i></i><i></i></span>LYS<span class="one">1</span>UM</a>
+    <a href="#top" aria-label="Elysium, accueil"><svg class="logo" viewBox="0 0 1297 149" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M133.0 51.7L132.3 50.2L132.3 32.2L131.0 30.9L26.0 30.9L19.7 30.2L49.0 1.0L51.0 0.2L187.0 0.8L167.5 20.2ZM624.0 148.2L599.0 147.6L592.0 145.5L584.6 141.2L577.7 133.2L574.6 125.2L573.9 106.2L574.7 104.2L609.0 104.0L609.7 105.2L609.8 116.2L611.0 116.6L707.0 116.5L709.0 115.4L709.3 114.2L709.1 91.2L707.0 89.7L603.0 89.6L597.0 88.6L589.0 85.4L584.0 81.8L578.0 75.0L574.7 67.2L573.9 62.2L574.4 23.2L576.7 16.2L580.7 10.2L585.2 6.2L593.0 1.9L605.0 0.0L716.0 0.0L725.0 1.8L735.0 7.1L741.1 14.2L743.3 19.2L744.6 27.2L744.0 42.0L710.0 42.1L709.3 41.2L709.1 32.2L708.0 31.6L609.8 32.2L609.7 54.2L611.0 57.9L721.0 58.8L729.0 61.7L736.2 67.2L742.2 75.2L744.4 83.2L744.6 119.2L743.6 126.2L741.2 132.2L738.0 136.6L733.0 141.5L728.0 144.6L720.0 147.3L713.0 148.1ZM336.0 148.2L214.0 147.6L214.0 0.8L248.0 0.4L249.3 1.2L249.3 112.2L250.0 116.6L371.0 116.5L372.1 117.2L372.0 147.5L371.0 148.0ZM448.0 148.2L443.0 148.1L441.8 147.2L441.7 90.2L368.3 1.2L369.0 0.5L413.0 0.5L460.0 57.5L507.0 0.5L549.0 0.5L549.6 1.2L477.3 90.2L477.0 147.3L476.0 148.0ZM837.0 148.2L833.0 148.1L832.1 146.2L832.0 43.9L820.0 57.3L775.8 57.2L833.0 0.7L867.0 0.4L867.5 147.2L867.0 148.0ZM1041.0 148.2L934.0 147.6L923.0 143.3L914.7 136.2L909.6 127.2L908.4 121.2L908.3 4.2L909.0 0.5L944.0 0.5L944.6 1.2L944.7 113.2L945.5 115.2L947.0 116.2L952.0 116.6L1038.8 116.2L1040.4 114.2L1040.4 111.2L1040.5 1.2L1041.0 0.5L1076.0 0.8L1076.3 119.2L1075.4 124.2L1071.3 133.2L1063.0 141.7L1053.0 146.5ZM1137.0 148.2L1112.0 148.1L1111.2 147.2L1111.3 1.2L1113.0 0.6L1148.0 0.5L1205.0 62.7L1261.0 0.8L1296.0 0.5L1297.0 1.1L1297.0 147.3L1296.0 148.0L1265.0 148.2L1263.0 148.2L1261.7 147.2L1261.7 49.2L1261.1 48.2L1205.0 111.5L1147.0 48.2L1146.1 55.2L1146.1 147.2L1145.0 148.1ZM122.0 89.6L11.6 89.2L33.0 69.7L46.0 59.0L153.3 59.2L153.9 60.2ZM7.0 148.2L1.0 148.0L0.0 147.2L26.0 122.9L56.0 97.5L56.6 98.2L56.8 117.2L58.0 117.6L178.9 118.2L148.0 147.9Z"/></svg></a>
     <nav aria-label="Sections">
-      <a class="mono" href="#agenda">Agenda</a>
-      <a class="mono" href="#manifeste">Manifeste</a>
-      <a class="mono" href="#maisons">Maisons</a>
-      <a class="mono" href="#protocole">Protocole</a>
-      <a class="mono" href="#fragments">Photos</a>
-      <a class="mono" href="#contact">Contact</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#manifeste">Manifeste</a>
+      <a href="#protocole">Protocole</a>
+      <a href="#maisons">Maisons</a>
+      <a href="#fragments">Photos</a>
+      <a href="#contact">Contact</a>
     </nav>
-    
   </div>
 </header>
 
 <main id="top">
-  <section class="hero" aria-label="ΞLYS1UM">
-    <canvas id="breach" aria-hidden="true"></canvas>
+  <section class="hero" aria-label="Elysium">
     <div class="wrap">
-      <div class="hero-meta mono">
-        <span>Collectif de musique électronique</span>
-        <span>Paris</span>
-      </div>
-      <h1><span class="mark"><span class="xi" aria-hidden="true"><i></i><i></i><i></i></span>LYS<span class="one">1</span>UM</span></h1>
-      <div class="hero-foot">
-        <p class="mantra">We open portals. <b>You cross them.</b></p>
+      <div class="hero-text">
+        <h1 aria-label="Elysium"><svg class="logo" viewBox="0 0 1297 149" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M133.0 51.7L132.3 50.2L132.3 32.2L131.0 30.9L26.0 30.9L19.7 30.2L49.0 1.0L51.0 0.2L187.0 0.8L167.5 20.2ZM624.0 148.2L599.0 147.6L592.0 145.5L584.6 141.2L577.7 133.2L574.6 125.2L573.9 106.2L574.7 104.2L609.0 104.0L609.7 105.2L609.8 116.2L611.0 116.6L707.0 116.5L709.0 115.4L709.3 114.2L709.1 91.2L707.0 89.7L603.0 89.6L597.0 88.6L589.0 85.4L584.0 81.8L578.0 75.0L574.7 67.2L573.9 62.2L574.4 23.2L576.7 16.2L580.7 10.2L585.2 6.2L593.0 1.9L605.0 0.0L716.0 0.0L725.0 1.8L735.0 7.1L741.1 14.2L743.3 19.2L744.6 27.2L744.0 42.0L710.0 42.1L709.3 41.2L709.1 32.2L708.0 31.6L609.8 32.2L609.7 54.2L611.0 57.9L721.0 58.8L729.0 61.7L736.2 67.2L742.2 75.2L744.4 83.2L744.6 119.2L743.6 126.2L741.2 132.2L738.0 136.6L733.0 141.5L728.0 144.6L720.0 147.3L713.0 148.1ZM336.0 148.2L214.0 147.6L214.0 0.8L248.0 0.4L249.3 1.2L249.3 112.2L250.0 116.6L371.0 116.5L372.1 117.2L372.0 147.5L371.0 148.0ZM448.0 148.2L443.0 148.1L441.8 147.2L441.7 90.2L368.3 1.2L369.0 0.5L413.0 0.5L460.0 57.5L507.0 0.5L549.0 0.5L549.6 1.2L477.3 90.2L477.0 147.3L476.0 148.0ZM837.0 148.2L833.0 148.1L832.1 146.2L832.0 43.9L820.0 57.3L775.8 57.2L833.0 0.7L867.0 0.4L867.5 147.2L867.0 148.0ZM1041.0 148.2L934.0 147.6L923.0 143.3L914.7 136.2L909.6 127.2L908.4 121.2L908.3 4.2L909.0 0.5L944.0 0.5L944.6 1.2L944.7 113.2L945.5 115.2L947.0 116.2L952.0 116.6L1038.8 116.2L1040.4 114.2L1040.4 111.2L1040.5 1.2L1041.0 0.5L1076.0 0.8L1076.3 119.2L1075.4 124.2L1071.3 133.2L1063.0 141.7L1053.0 146.5ZM1137.0 148.2L1112.0 148.1L1111.2 147.2L1111.3 1.2L1113.0 0.6L1148.0 0.5L1205.0 62.7L1261.0 0.8L1296.0 0.5L1297.0 1.1L1297.0 147.3L1296.0 148.0L1265.0 148.2L1263.0 148.2L1261.7 147.2L1261.7 49.2L1261.1 48.2L1205.0 111.5L1147.0 48.2L1146.1 55.2L1146.1 147.2L1145.0 148.1ZM122.0 89.6L11.6 89.2L33.0 69.7L46.0 59.0L153.3 59.2L153.9 60.2ZM7.0 148.2L1.0 148.0L0.0 147.2L26.0 122.9L56.0 97.5L56.6 98.2L56.8 117.2L58.0 117.6L178.9 118.2L148.0 147.9Z"/></svg></h1>
+        <p class="mantra slogan" lang="en">We open portals.<br>You cross them.</p>
+        <p class="lead">Collectif indépendant de musique électronique, à Paris. Un Core, trois Maisons, une infinité de traversées.</p>
         <div class="btns">
-          <a class="btn primary solaris mono" href="#agenda">SOLARIS · 8 janvier</a>
-          <a class="btn mono" href="https://www.instagram.com/elys1um.system/" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
-            Instagram
-          </a>
+          <a class="btn solar" href="#agenda">Solaris, le 8 janvier</a>
+          <a class="btn" href="https://www.instagram.com/elys1um.system/" target="_blank" rel="noopener">Instagram</a>
         </div>
+      </div>
+      <div>
+        <svg class="core" viewBox="-300 -300 600 600" role="group" aria-label="Le Core et ses trois Maisons en orbite">
+          <defs><clipPath id="disc"><circle r="41"/></clipPath></defs>
+          <g fill="none" stroke="#a3a7b2" stroke-opacity=".35"><circle r="222"/><circle r="236"/></g>
+          <g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="180s" repeatCount="indefinite"/>
+            <line x1="0.0" y1="-138.0" x2="0.0" y2="-174.0" stroke="#e8676a" stroke-width="2"/>
+            <g transform="translate(0.0 -222.0)"><g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="180s" repeatCount="indefinite"/>
+              <a href="#aethercore" aria-label="Aethercore"><circle r="48" fill="#101318" stroke="#e8676a" stroke-width="2"/><image href="/images/da/aethercore-core.jpg" x="-41" y="-41" width="82" height="82" clip-path="url(#disc)"/>
+              <text y="68" fill="#e8676a">AETHERCORE</text></a></g></g>
+            <line x1="119.5" y1="69.0" x2="150.7" y2="87.0" stroke="#af82ec" stroke-width="2"/>
+            <g transform="translate(192.3 111.0)"><g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="180s" repeatCount="indefinite"/>
+              <a href="#mycelium" aria-label="Mycelium"><circle r="48" fill="#101318" stroke="#af82ec" stroke-width="2"/><image href="/images/da/mycelium-core.jpg" x="-41" y="-41" width="82" height="82" clip-path="url(#disc)"/>
+              <text y="68" fill="#af82ec">MYCELIUM</text></a></g></g>
+            <line x1="-119.5" y1="69.0" x2="-150.7" y2="87.0" stroke="#f1b374" stroke-width="2"/>
+            <g transform="translate(-192.3 111.0)"><g><animateTransform attributeName="transform" type="rotate" from="360" to="0" dur="180s" repeatCount="indefinite"/>
+              <a href="#solaris" aria-label="Solaris"><circle r="48" fill="#101318" stroke="#f1b374" stroke-width="2"/><image href="/images/da/solaris-core.jpg" x="-41" y="-41" width="82" height="82" clip-path="url(#disc)"/>
+              <text y="68" fill="#f1b374">SOLARIS</text></a></g></g>
+          </g>
+          <g class="reactor" fill="none" stroke="#c9ccd4"><path d="M0.0 -137.0L0.0 -146.0M11.9 -136.5L12.3 -140.5M23.8 -134.9L24.5 -138.9M35.5 -132.3L36.5 -136.2M46.9 -128.7L48.2 -132.5M57.9 -124.2L59.6 -127.8M68.5 -118.6L73.0 -126.4M78.6 -112.2L80.9 -115.5M88.1 -104.9L90.6 -108.0M96.9 -96.9L99.7 -99.7M104.9 -88.1L108.0 -90.6M112.2 -78.6L115.5 -80.9M118.6 -68.5L126.4 -73.0M124.2 -57.9L127.8 -59.6M128.7 -46.9L132.5 -48.2M132.3 -35.5L136.2 -36.5M134.9 -23.8L138.9 -24.5M136.5 -11.9L140.5 -12.3M137.0 -0.0L146.0 -0.0M136.5 11.9L140.5 12.3M134.9 23.8L138.9 24.5M132.3 35.5L136.2 36.5M128.7 46.9L132.5 48.2M124.2 57.9L127.8 59.6M118.6 68.5L126.4 73.0M112.2 78.6L115.5 80.9M104.9 88.1L108.0 90.6M96.9 96.9L99.7 99.7M88.1 104.9L90.6 108.0M78.6 112.2L80.9 115.5M68.5 118.6L73.0 126.4M57.9 124.2L59.6 127.8M46.9 128.7L48.2 132.5M35.5 132.3L36.5 136.2M23.8 134.9L24.5 138.9M11.9 136.5L12.3 140.5M0.0 137.0L0.0 146.0M-11.9 136.5L-12.3 140.5M-23.8 134.9L-24.5 138.9M-35.5 132.3L-36.5 136.2M-46.9 128.7L-48.2 132.5M-57.9 124.2L-59.6 127.8M-68.5 118.6L-73.0 126.4M-78.6 112.2L-80.9 115.5M-88.1 104.9L-90.6 108.0M-96.9 96.9L-99.7 99.7M-104.9 88.1L-108.0 90.6M-112.2 78.6L-115.5 80.9M-118.6 68.5L-126.4 73.0M-124.2 57.9L-127.8 59.6M-128.7 46.9L-132.5 48.2M-132.3 35.5L-136.2 36.5M-134.9 23.8L-138.9 24.5M-136.5 11.9L-140.5 12.3M-137.0 0.0L-146.0 0.0M-136.5 -11.9L-140.5 -12.3M-134.9 -23.8L-138.9 -24.5M-132.3 -35.5L-136.2 -36.5M-128.7 -46.9L-132.5 -48.2M-124.2 -57.9L-127.8 -59.6M-118.6 -68.5L-126.4 -73.0M-112.2 -78.6L-115.5 -80.9M-104.9 -88.1L-108.0 -90.6M-96.9 -96.9L-99.7 -99.7M-88.1 -104.9L-90.6 -108.0M-78.6 -112.2L-80.9 -115.5M-68.5 -118.6L-73.0 -126.4M-57.9 -124.2L-59.6 -127.8M-46.9 -128.7L-48.2 -132.5M-35.5 -132.3L-36.5 -136.2M-23.8 -134.9L-24.5 -138.9M-11.9 -136.5L-12.3 -140.5" stroke-width="1"/><circle r="134" stroke-width="3"/><circle r="118" stroke-width="2.5"/><circle r="101" stroke-width="2.5"/><circle r="95" stroke-width="1"/></g>
+          <path fill="#fff" fill-rule="evenodd" transform="translate(-56 -44.6) scale(0.5989)" d="M133.0 51.7L132.3 50.2L132.3 32.2L131.0 30.9L26.0 30.9L19.7 30.2L49.0 1.0L51.0 0.2L187.0 0.8L167.5 20.2ZM122.0 89.6L11.6 89.2L33.0 69.7L46.0 59.0L153.3 59.2L153.9 60.2ZM7.0 148.2L1.0 148.0L0.0 147.2L26.0 122.9L56.0 97.5L56.6 98.2L56.8 117.2L58.0 117.6L178.9 118.2L148.0 147.9Z"/>
+        </svg>
       </div>
     </div>
   </section>
 
-  
   <!-- Prochain événement : à remplacer (affiche, date, lieu, line-up, liens Shotgun) à chaque nouvelle date -->
-  <section class="block event" id="agenda">
-    <div class="wrap">
-      <div class="eyebrow mono"><b>//</b> Prochain événement</div>
-      <div class="event-grid">
-        <a class="event-poster" href="https://shotgun.live/events/elysium-solaris-die-klar-dj-ratz-alligaly-more?utm_source=elys1um.fr&amp;utm_medium=website" target="_blank" rel="noopener">
-          <img src="/images/solaris-2027-01-08.jpg" width="1080" height="1350" alt="Affiche SOLARIS, La Java Belleville, vendredi 8 janvier 2027. Ouvre la billetterie Shotgun.">
-        </a>
-        <div class="event-info">
-          <h2>SOLARIS</h2>
-          <p class="event-when">Vendredi 8 janvier 2027<br>00h – 07h</p>
-          <p>La Java, Belleville<br>105 rue du Faubourg du Temple, 75010 Paris</p>
-          <p class="event-text">La Maison des lumières investit La Java : la trance des années 2000 rencontre la scène trance et bouncy actuelle. Entre trance, hard trance, hard dance et hard bounce, l’intensité monte toute la nuit.</p>
-          <ul class="lineup" aria-label="Line-up">
+  <section class="event" id="agenda">
+    <div class="wrap event-grid">
+      <a class="event-poster" href="https://shotgun.live/events/elysium-solaris-die-klar-dj-ratz-alligaly-more?utm_source=elys1um.fr&amp;utm_medium=website" target="_blank" rel="noopener">
+        <img src="/images/solaris-2027-01-08.jpg" width="1080" height="1350" alt="Affiche Solaris, La Java Belleville, vendredi 8 janvier 2027. Ouvre la billetterie Shotgun.">
+      </a>
+      <div class="event-info">
+        <p><strong>Prochain événement</strong></p>
+        <h2>Solaris</h2>
+        <p class="event-when">Vendredi 8 janvier 2027<br>00h – 07h</p>
+        <p>La Java, Belleville<br>105 rue du Faubourg du Temple, 75010 Paris</p>
+        <p class="event-text">La Maison de la lumière investit La Java : la trance des années 2000 rencontre la scène trance et bouncy actuelle. Entre trance, hard trance, hard dance et hard bounce, l’intensité monte toute la nuit.</p>
+        <ul class="lineup" aria-label="Line-up">
             <li><a href="https://on.soundcloud.com/QB9p2TojawAwv3bCNQ" target="_blank" rel="noopener" aria-label="DIE KLAR sur SoundCloud">DIE KLAR</a></li>
             <li><a href="https://on.soundcloud.com/SGU1YUZ7FNmFtY8zj3" target="_blank" rel="noopener" aria-label="DJ RATZ sur SoundCloud">DJ RATZ</a></li>
             <li><a href="https://on.soundcloud.com/y5jsuoSAk00Tw95964" target="_blank" rel="noopener" aria-label="ALLIGALY sur SoundCloud">ALLIGALY</a></li>
@@ -369,185 +276,131 @@ footer { padding-block: 80px 48px; }
             <li><a href="https://on.soundcloud.com/I4okKFy1YVLeX4XSp6" target="_blank" rel="noopener" aria-label="LUFY sur SoundCloud">LUFY</a></li>
             <li><a href="https://on.soundcloud.com/m1TTRxTLR7T1nsZfgi" target="_blank" rel="noopener" aria-label="TOTOZ sur SoundCloud">TOTOZ</a> B2B <a href="https://on.soundcloud.com/yJDuiq0povidzDgawJ" target="_blank" rel="noopener" aria-label="AXLR sur SoundCloud">AXLR</a></li>
           </ul>
-          <div class="btns"><a class="btn primary mono" href="https://shotgun.live/events/elysium-solaris-die-klar-dj-ratz-alligaly-more?utm_source=elys1um.fr&amp;utm_medium=website" target="_blank" rel="noopener">Prendre ma place</a></div>
-        </div>
+        <p class="slogan" lang="en">Trance. Bounce. Euphoria.</p>
+        <div class="btns"><a class="btn" href="https://shotgun.live/events/elysium-solaris-die-klar-dj-ratz-alligaly-more?utm_source=elys1um.fr&amp;utm_medium=website" target="_blank" rel="noopener">Prendre ma place</a></div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="manifeste">
+  <section id="manifeste">
     <div class="wrap">
-      <div class="eyebrow mono"><b>//</b> Manifeste</div>
       <div class="manifest">
-        <p class="negations">
-          <span>ΞLYS1UM n’est pas <s>une soirée</s>.</span>
-          <span>ΞLYS1UM n’est pas <s>un lieu</s>.</span>
-          <strong>ΞLYS1UM est un système.</strong>
-        </p>
+        <h2><span>Elysium n’est pas une soirée.</span><span>Elysium n’est pas un lieu.</span>Elysium est un système. Un protocole qui permet d’activer une brèche dans le réel.</h2>
         <div class="manifest-side">
-          <p>ΞLYS1UM est un collectif de musique électronique basé à Paris. Chaque événement est pensé comme une expérience : le son, la scénographie, la lumière et le public forment un tout, le temps d’une nuit.</p>
-          <p class="call">Nous ouvrons des portails.<br>Vous les traversez.</p>
-          <p>Notre public, ce sont les <em>Traversants</em> : pas des spectateurs, mais des participants. Chaque événement est unique et ne se reproduit jamais à l’identique.</p>
+          <p>Né en janvier 2026 dans la culture free party, Elysium construit à Paris des expériences où le son, l’espace, l’image et le collectif se répondent. Chaque édition est un chapitre, chaque Maison un langage.</p>
+          <p>Dans la mythologie grecque, l’Élysium est réservé à ceux qui ont franchi un seuil. Et si cet ailleurs apparaissait, un instant, dans notre réalité ?</p>
+          <p class="slogan">Nous envoyons un signal.<br>Vous le recevez.<br>Vous traversez.</p>
         </div>
       </div>
-
-      <div class="origin">
-        <div>
-          <h3>Origine · Élysium</h3>
-          <p>Dans la mythologie grecque, l’Élysium est un lieu inaccessible aux vivants, réservé à ceux qui ont franchi un seuil. Pas un paradis : un état, sans douleur ni souffrance.</p>
-        </div>
-        <div>
-          <h3>Hypothèse · ΞLYS1UM</h3>
-          <p>Et si ce lieu n’était pas fixe ? Et s’il apparaissait temporairement dans notre réalité, sous la forme d’une anomalie dans le réel ?</p>
-        </div>
-        <div>
-          <h3>Rôle · Le collectif</h3>
-          <p>Le collectif réunit ce qui fait une bonne soirée : le son, la scénographie, les lumières, le line-up, l’accueil et la sécurité du public.</p>
-        </div>
+      <div class="trio">
+        <div><h3>Le collectif</h3><p>Le catalyseur. Il prépare et stabilise l’ouverture par le son, la scénographie, la programmation et la sécurité.</p></div>
+        <div><h3>Les passeurs</h3><p>Les artistes. Ils transmettent la fréquence d’une Maison et orientent la traversée.</p></div>
+        <div><h3>Les Traversants</h3><p>Le public. Ils ne consomment pas, ils participent à l’existence de l’expérience.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="block" id="maisons">
+  <section class="system" id="protocole">
     <div class="wrap">
-      <div class="eyebrow mono"><b>//</b> Les Maisons</div>
-      <div class="houses-head">
-        <h2>Trois Maisons, trois énergies.</h2>
-        <p>Une Maison n’est pas un genre musical, c’est une énergie. Chaque événement active une Maison, et chaque Traversant y réagit selon son état intérieur.</p>
+      <div class="head">
+        <h2>Le protocole d’activation</h2>
+        <p class="lead">Chaque ouverture est unique. Chaque traversée est différente.</p>
       </div>
-
-      <div class="houses" role="list">
-        <article class="house" data-house="aether" tabindex="0" role="listitem">
-          <div class="idx mono"><span>Maison</span><b>Rupture</b></div>
-          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 4 L60 56 H4 Z"/><path d="M32 18 L28 34 L35 38 L30 56"/><circle cx="32" cy="38" r="3"/></svg></div>
-          <h3>AETHERCORE</h3>
-          <div class="sub mono">Maison de l’obscurité</div>
-          <p class="def">La chambre de pression du système. L’énergie accumulée explose, la tension devient catharsis, le collectif se libère par l’impact sonore.</p>
-          <div class="chips"><span>Hardstyle</span><span>Acidcore</span><span>Tribe</span><span>Hardcore</span><span>Uptempo</span></div>
-          <dl><dt class="mono">Émotions</dt><dd>Brutalité · Catharsis · Libération du sombre</dd></dl>
-        </article>
-
-        <article class="house" data-house="mycelium" tabindex="0" role="listitem">
-          <div class="idx mono"><span>Maison</span><b>Connexion</b></div>
-          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="13"/><circle cx="32" cy="19" r="13"/><circle cx="32" cy="45" r="13"/><circle cx="20.7" cy="25.5" r="13"/><circle cx="43.3" cy="38.5" r="13"/></svg></div>
-          <h3>MYCELIUM</h3>
-          <div class="sub mono">Maison de la transcendance</div>
-          <p class="def">Le réseau de conscience du système. Le son devient vortex, passage mental, fréquence spirituelle, et reconnecte les Traversants à eux-mêmes et aux autres.</p>
-          <div class="chips"><span>Psytrance</span></div>
-          <dl><dt class="mono">Émotions</dt><dd>Expansion · Élévation · Unité · Voyage intérieur</dd></dl>
-        </article>
-
-        <article class="house" data-house="solaris" tabindex="0" role="listitem">
-          <div class="idx mono"><span>Maison</span><b>Équilibre</b></div>
-          <div class="glyph" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="10"/><circle cx="32" cy="32" r="20"/><path d="M32 2v8M32 54v8M2 32h8M54 32h8M10.8 10.8l5.6 5.6M47.6 47.6l5.6 5.6M10.8 53.2l5.6-5.6M47.6 16.4l5.6-5.6"/></svg></div>
-          <h3>SOLARIS</h3>
-          <div class="sub mono">Maison des lumières</div>
-          <p class="def">L’impulsion vitale du système. Le mouvement, l’énergie positive, l’abandon joyeux et la propulsion collective.</p>
-          <div class="chips"><span>Hard trance</span><span>Hard bounce</span></div>
-          <dl><dt class="mono">Émotions</dt><dd>Propulsion · Euphorie · Célébration collective</dd></dl>
-        </article>
-
-        
-      </div>
-      <p class="narrative mono">
-        <span><b>Aethercore</b> rupture</span><span>→</span>
-        <span><b>Mycelium</b> transcendance</span><span>→</span>
-        <span><b>Solaris</b> joie</span>
-        <span>· Chaque événement est un chapitre.</span>
-      </p>
-    </div>
-  </section>
-
-  <section class="block" id="protocole">
-    <div class="wrap">
-      <div class="eyebrow mono"><b>//</b> Une soirée ΞLYS1UM</div>
-      <h2>Chaque événement se vit en quatre temps.</h2>
-
-      <div class="protocol">
-        <div class="step">
-          <div class="node" aria-hidden="true"></div>
-          <div class="k mono">Phase 1</div>
-          <h3>Ouverture</h3>
-          <p>L’événement est annoncé sur Instagram avec sa date, son lieu et sa Maison.</p>
-        </div>
-        <div class="step">
-          <div class="node" aria-hidden="true"></div>
-          <div class="k mono">Phase 2</div>
-          <h3>Traversée</h3>
-          <p>On entre, la musique monte, le public devient un seul mouvement.</p>
-        </div>
-        <div class="step">
-          <div class="node" aria-hidden="true"></div>
-          <div class="k mono">Phase 3</div>
-          <h3>Dissolution</h3>
-          <p>Le temps se dilate et l’on se laisse porter par le son.</p>
-        </div>
-        <div class="step">
-          <div class="node" aria-hidden="true"></div>
-          <div class="k mono">Phase 4</div>
-          <h3>Fermeture</h3>
-          <p>La nuit se termine. Il en reste des souvenirs, des photos et l’envie de revenir.</p>
-        </div>
-      </div>
-
+      <ol class="steps">
+        <li><b>01</b><h3>Signal</h3><p>Avant l’ouverture, une transmission annonce la brèche.</p></li>
+        <li><b>02</b><h3>Invocation</h3><p>La Maison et ses passeurs se révèlent. La programmation donne une forme à l’énergie attendue.</p></li>
+        <li><b>03</b><h3>Ouverture</h3><p>L’espace, le son et les personnes rendent la brèche possible. Les Traversants entrent.</p></li>
+        <li><b>04</b><h3>Traversée</h3><p>Le temps se dilate, les repères s’effacent, le son devient le langage.</p></li>
+        <li><b>05</b><h3>Dissolution et fermeture</h3><p>Les corps ralentissent, le réel reprend sa place. On ressort, jamais totalement identique.</p></li>
+        <li><b>06</b><h3>Fragments</h3><p>Sensations, souvenirs, photos et vidéos : tout ce que l’on emporte d’Elysium.</p></li>
+      </ol>
       <div class="cycle">
         <div>
           <h3>Comment suivre nos événements</h3>
           <p>Tout passe par notre Instagram : l’annonce, le line-up, puis les photos et l’aftermovie.</p>
         </div>
-        <div class="console" role="group" aria-label="Cycle de communication">
-          <div class="console-bar"><span>CALENDRIER</span><span>AVANT · APRÈS</span></div>
-          <ol>
-            <li><span class="t">J-21</span><span class="what">Annonce<small>Date, lieu et Maison de l’événement</small></span><span class="sig">THE PORTAL OPENS</span></li>
-            <li><span class="t">J-14</span><span class="what">Line-up<small>Les artistes, un par jour en story</small></span><span class="sig">FOLLOW THE SIGNAL</span></li>
-            <li><span class="t">J-1</span><span class="what">Dernier rappel<small>Infos pratiques et billetterie</small></span><span class="sig">SEE YOU TOMORROW</span></li>
-            <li><span class="t">J+30</span><span class="what">Souvenirs<small>Photos et aftermovie</small></span><span class="sig">FRAGMENTS</span></li>
-          </ol>
-        </div>
+        <ol>
+          <li><b>J-21</b><span>Annonce<small>Date, lieu, Maison et billetterie</small></span><i lang="en">SIGNAL DETECTED</i></li>
+          <li><b>J-14</b><span>Line-up<small>Les passeurs, puis leurs portraits</small></span><i lang="en">FOLLOW THE SIGNAL</i></li>
+          <li><b>J-1</b><span>Dernier rappel<small>Horaires et infos pratiques</small></span><i lang="en">BREACH STATUS: CRITICAL</i></li>
+          <li><b>J+30</b><span>Souvenirs<small>Photos et aftermovie</small></span><i lang="en">FRAGMENTS</i></li>
+        </ol>
       </div>
     </div>
   </section>
 
-  <section class="block" id="signal">
+  <section id="maisons">
     <div class="wrap">
-      <div class="eyebrow mono"><b>//</b> Nous suivre</div>
-      <div class="signal solo">
-        <div style="display:grid;gap:22px">
-          <h2>Ne manque pas la prochaine date.</h2>
-          <p style="color:#c5c8db;max-width:46ch">La date, le lieu et la billetterie de chaque événement sont annoncés sur Instagram environ trois semaines avant.</p>
-          <div class="btns">
-            <a class="btn primary mono" href="https://www.instagram.com/elys1um.system/" target="_blank" rel="noopener">Suivre sur Instagram</a>
-          </div>
-        </div>
-        
+      <div class="head">
+        <h2>Trois Maisons, trois énergies</h2>
+        <p class="lead">Une Maison n’est pas un genre musical. C’est une énergie, une fréquence et une forme de traversée. Toutes proviennent du même Core.</p>
       </div>
+      <div class="houses">
+        <article class="house" id="aethercore">
+          <img src="/images/da/aethercore.jpg" width="1400" height="510" loading="lazy" alt="Blocs de pierre et de métal fracturés par un magma rouge">
+          <div class="house-body">
+            <h3>Aethercore</h3>
+            <p class="state">Maison de l’obscurité, catharsis</p>
+            <p>La chambre de pression du système. L’énergie accumulée explose, la tension devient catharsis, le collectif se libère par l’impact sonore.</p>
+            <dl><dt>Musiques</dt><dd>Hardcore, raw et hardstyle, hardtek, tribe, acidcore, uptempo, gabber</dd></dl>
+            <dl><dt>Émotions</dt><dd>Brutalité maîtrisée, catharsis, fusion par la puissance</dd></dl>
+            <p class="slogan" lang="en">The breach opens.</p>
+          </div>
+        </article>
+        <article class="house" id="mycelium">
+          <img src="/images/da/mycelium.jpg" width="1400" height="510" loading="lazy" alt="Réseau organique de filaments violets et de nœuds lumineux cyan">
+          <div class="house-body">
+            <h3>Mycelium</h3>
+            <p class="state">Maison de la transcendance, connexion</p>
+            <p>Le réseau de conscience du système. Le son devient vortex et passage mental, et reconnecte les Traversants à eux-mêmes, aux autres et au collectif.</p>
+            <dl><dt>Musiques</dt><dd>Psytrance et ses déclinaisons</dd></dl>
+            <dl><dt>Émotions</dt><dd>Expansion, élévation, unité, voyage intérieur</dd></dl>
+            <p class="slogan" lang="en">Psytrance. Ritual. Transcendence.</p>
+          </div>
+        </article>
+        <article class="house" id="solaris">
+          <img src="/images/da/solaris.jpg" width="1400" height="510" loading="lazy" alt="Soleil orange stylisé traversé par des courbes de chrome">
+          <div class="house-body">
+            <h3>Solaris</h3>
+            <p class="state">Maison de la lumière, euphorie</p>
+            <p>L’impulsion vitale du système. Le mouvement, l’énergie positive, l’abandon joyeux et la propulsion collective.</p>
+            <dl><dt>Musiques</dt><dd>Hard trance, hard bounce, eurodance, hard dance</dd></dl>
+            <dl><dt>Émotions</dt><dd>Propulsion, euphorie, célébration collective</dd></dl>
+            <p class="slogan" lang="en">Trance. Bounce. Euphoria.</p>
+          </div>
+        </article>
+      </div>
+      <p class="houses-end slogan">Un Core. Trois états. Une infinité de traversées.</p>
+    </div>
+  </section>
 
-      <div class="channels">
-        <a class="channel" href="https://www.instagram.com/elys1um.system/" target="_blank" rel="noopener">
-          <span class="mono">Instagram · principal</span>
-          <h3>@elys1um.system</h3>
-          <p>Annonces, line-ups, photos et aftermovies.</p>
-        </a>
-        <div class="channel">
-          <span class="mono">WhatsApp · communauté</span>
-          <h3>La communauté</h3>
-          <p>Les infos pratiques et la vie du collectif entre deux événements. Accès sur demande via Instagram.</p>
-        </div>
-              </div>
+  <section class="system" id="engagements">
+    <div class="wrap">
+      <div class="head">
+        <h2>Nos engagements</h2>
+        <p class="lead">La fête est un espace de liberté, mais aussi de responsabilité collective.</p>
+      </div>
+      <dl class="values">
+        <div><dt>Liberté</dt><dd>D’expression, de mouvement, d’identité et de création.</dd></div>
+        <div><dt>Collectif</dt><dd>Public, artistes, bénévoles, équipes techniques et partenaires font exister l’expérience.</dd></div>
+        <div><dt>Inclusion</dt><dd>Lutte contre les discriminations, le racisme, le sexisme, les LGBTphobies et les violences sexistes et sexuelles.</dd></div>
+        <div><dt>Safer</dt><dd>Prévention, réduction des risques, respect du consentement et accès clair aux équipes d’assistance.</dd></div>
+        <div><dt>Exigence</dt><dd>Cohérence sonore et visuelle, qualité d’accueil et valorisation des artistes émergents.</dd></div>
+        <div><dt>Authenticité</dt><dd>Des moments réels, une mémoire collective, des visages et une communauté.</dd></div>
+      </dl>
     </div>
   </section>
 
   <!-- Événements passés : le plus récent en premier -->
-  <section class="block" id="passes">
+  <section id="passes">
     <div class="wrap">
-      <div class="eyebrow mono"><b>//</b> Événements passés</div>
-      <h2>Les portails déjà traversés.</h2>
+      <div class="head"><h2>Les portails déjà traversés</h2></div>
       <ol class="past">
         <li class="past-item" data-house="aether">
           <img src="/images/aethercore-2026-11-14/performance-1-s.jpg" width="600" height="900" loading="lazy" alt="Performeuse avec des balles lumineuses pendant AETHERCORE">
           <div>
             <time datetime="2026-11-14">14 novembre 2026</time>
-            <h3>AETHERCORE</h3>
+            <h3>Aethercore</h3>
             <p class="past-place">029 Ourcq, Paris · Complet</p>
             <p>SAPHIRELEFLEUR, MAYA GORA, ZAZA, DARKITTEN, K0UCI, UNREALITY<br><a href="#fragments">Voir les photos</a></p>
           </div>
@@ -556,7 +409,7 @@ footer { padding-block: 80px 48px; }
           <img src="/images/solaris-2026-09-04.jpg" width="708" height="1000" loading="lazy" alt="Affiche SOLARIS du 4 septembre 2026 au Klub, éclipse orange sur fond noir">
           <div>
             <time datetime="2026-09-04">4 septembre 2026</time>
-            <h3>SOLARIS × Eclectic</h3>
+            <h3>Solaris × Eclectic</h3>
             <p class="past-place">Le Klub, Paris</p>
             <p>Deux scènes : trance et hard bounce, groove et hard groove</p>
           </div>
@@ -565,7 +418,7 @@ footer { padding-block: 80px 48px; }
           <img src="/images/solaris-2026-07-10.jpg" width="720" height="900" loading="lazy" alt="Affiche SOLARIS du 10 juillet 2026, silhouettes dansant dans une lumière orange">
           <div>
             <time datetime="2026-07-10">10 juillet 2026</time>
-            <h3>SOLARIS : Invocation</h3>
+            <h3>Solaris : Invocation</h3>
             <p class="past-place">Open air, lieu secret</p>
             <p>NAP-A-LM, ALLIGALY, FANIBARDS, LUNATIXX, KILLOVERJOY, ADVM et un secret guest</p>
           </div>
@@ -573,7 +426,7 @@ footer { padding-block: 80px 48px; }
         <li class="past-item" data-house="aether">
           <div>
             <time datetime="2026-04">Avril 2026</time>
-            <h3>AETHERCORE</h3>
+            <h3>Aethercore</h3>
             <p class="past-place">Open air</p>
           </div>
         </li>
@@ -581,16 +434,15 @@ footer { padding-block: 80px 48px; }
     </div>
   </section>
 
-  <section class="block" id="fragments">
+  <section class="system" id="fragments">
     <div class="wrap">
-      <div class="eyebrow mono"><b>//</b> Fragments</div>
-      <div class="houses-head">
-        <h2>Rien ne peut être emporté d’ΞLYS1UM. Sauf des fragments.</h2>
-        <p>Sensations, souvenirs, traces mentales. Les photos de nos dernières soirées sont ici, la suite est sur Instagram.</p>
+      <div class="head">
+        <h2>Rien ne peut être emporté d’Elysium, sauf des fragments</h2>
+        <p class="lead">Les photos de nos dernières soirées sont ici, la suite est sur Instagram.</p>
       </div>
       <div class="album">
-        <h3>AETHERCORE</h3>
-        <p>14 novembre 2026 · 029 Ourcq, Paris</p>
+        <h3>Aethercore</h3>
+        <p>14 novembre 2026, 029 Ourcq, Paris</p>
       </div>
       <div class="shots">
           <a href="/images/aethercore-2026-11-14/performance-1.jpg"><img src="/images/aethercore-2026-11-14/performance-1-s.jpg" width="600" height="900" loading="lazy" alt="Performeuse de dos, costume de plumes, faisant tourner des balles lumineuses devant le public"><span>Performance · @kenzomabeno</span></a>
@@ -607,214 +459,66 @@ footer { padding-block: 80px 48px; }
     </div>
   </section>
 
-  <section class="block" id="contact">
+  <section id="signal">
     <div class="wrap">
-      <div class="eyebrow mono"><b>//</b> Contact</div>
-      <div class="contact">
-        <h2>Entrer en contact.</h2>
-        <p>Artistes, lieux, partenaires, presse ou simple question : écris-nous par e-mail.</p>
-        <a class="mail" href="mailto:elys1um.techno.collective@gmail.com">elys1um<wbr>.techno<wbr>.collective<wbr>@gmail.com</a>
-        <div class="btns">
-          <a class="btn primary mono" href="mailto:elys1um.techno.collective@gmail.com">Nous écrire</a>
-        </div>
+      <div class="head">
+        <h2>Capter le prochain signal</h2>
+        <p class="lead">La date, le lieu et la billetterie de chaque événement sont annoncés sur Instagram environ trois semaines avant.</p>
       </div>
+      <div class="channels">
+        <a class="channel" href="https://www.instagram.com/elys1um.system/" target="_blank" rel="noopener"><p>Instagram</p><h3>@elys1um.system</h3><p>Annonces, line-ups, photos et aftermovies.</p></a>
+        <div class="channel"><p>WhatsApp</p><h3>La communauté</h3><p>Les infos pratiques et la vie du collectif entre deux événements. Accès sur demande via Instagram.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="system" id="contact">
+    <div class="wrap contact">
+      <h2>Entrer en contact</h2>
+      <p class="lead">Artistes, lieux, partenaires, presse ou simple question : écris-nous par e-mail.</p>
+      <a class="mail" href="mailto:elys1um.techno.collective@gmail.com">elys1um<wbr>.techno<wbr>.collective<wbr>@gmail.com</a>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <p class="foot-mantra">Une brèche s’ouvre.<br>Une Maison s’active.<br><span>Le collectif traverse.</span></p>
-    <div class="foot-row mono">
-      <span>ΞLYS1UM Collective · Paris</span>
-      <a href="https://www.instagram.com/elys1um.system/" target="_blank" rel="noopener">Instagram @elys1um.system</a>
+  <div class="wrap">
+    <div class="close">
+      <p>Une brèche s’ouvre.<br>Une Maison s’active.<br>Le collectif traverse.<br><span>Puis le passage disparaît.</span></p>
+      <svg class="breach" viewBox="0 0 260 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".18" stop-color="#fff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+        <path stroke="#a3a7b2" stroke-opacity=".22" d="M22.500 60V380M46.500 40V400M70.500 30V400M94.500 20V410M166.500 20V410M190.500 30V400M214.500 40V400M238.500 60V380"/>
+        <path fill="url(#fade)" d="M128 0L133 78L141 142L133 206L139 268L131 342L134 420L127 420L122 344L127 268L120 206L129 142L123 78Z"/>
+      </svg>
+    </div>
+    <div class="foot-row">
+      <svg class="logo" viewBox="0 0 1297 149" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M133.0 51.7L132.3 50.2L132.3 32.2L131.0 30.9L26.0 30.9L19.7 30.2L49.0 1.0L51.0 0.2L187.0 0.8L167.5 20.2ZM624.0 148.2L599.0 147.6L592.0 145.5L584.6 141.2L577.7 133.2L574.6 125.2L573.9 106.2L574.7 104.2L609.0 104.0L609.7 105.2L609.8 116.2L611.0 116.6L707.0 116.5L709.0 115.4L709.3 114.2L709.1 91.2L707.0 89.7L603.0 89.6L597.0 88.6L589.0 85.4L584.0 81.8L578.0 75.0L574.7 67.2L573.9 62.2L574.4 23.2L576.7 16.2L580.7 10.2L585.2 6.2L593.0 1.9L605.0 0.0L716.0 0.0L725.0 1.8L735.0 7.1L741.1 14.2L743.3 19.2L744.6 27.2L744.0 42.0L710.0 42.1L709.3 41.2L709.1 32.2L708.0 31.6L609.8 32.2L609.7 54.2L611.0 57.9L721.0 58.8L729.0 61.7L736.2 67.2L742.2 75.2L744.4 83.2L744.6 119.2L743.6 126.2L741.2 132.2L738.0 136.6L733.0 141.5L728.0 144.6L720.0 147.3L713.0 148.1ZM336.0 148.2L214.0 147.6L214.0 0.8L248.0 0.4L249.3 1.2L249.3 112.2L250.0 116.6L371.0 116.5L372.1 117.2L372.0 147.5L371.0 148.0ZM448.0 148.2L443.0 148.1L441.8 147.2L441.7 90.2L368.3 1.2L369.0 0.5L413.0 0.5L460.0 57.5L507.0 0.5L549.0 0.5L549.6 1.2L477.3 90.2L477.0 147.3L476.0 148.0ZM837.0 148.2L833.0 148.1L832.1 146.2L832.0 43.9L820.0 57.3L775.8 57.2L833.0 0.7L867.0 0.4L867.5 147.2L867.0 148.0ZM1041.0 148.2L934.0 147.6L923.0 143.3L914.7 136.2L909.6 127.2L908.4 121.2L908.3 4.2L909.0 0.5L944.0 0.5L944.6 1.2L944.7 113.2L945.5 115.2L947.0 116.2L952.0 116.6L1038.8 116.2L1040.4 114.2L1040.4 111.2L1040.5 1.2L1041.0 0.5L1076.0 0.8L1076.3 119.2L1075.4 124.2L1071.3 133.2L1063.0 141.7L1053.0 146.5ZM1137.0 148.2L1112.0 148.1L1111.2 147.2L1111.3 1.2L1113.0 0.6L1148.0 0.5L1205.0 62.7L1261.0 0.8L1296.0 0.5L1297.0 1.1L1297.0 147.3L1296.0 148.0L1265.0 148.2L1263.0 148.2L1261.7 147.2L1261.7 49.2L1261.1 48.2L1205.0 111.5L1147.0 48.2L1146.1 55.2L1146.1 147.2L1145.0 148.1ZM122.0 89.6L11.6 89.2L33.0 69.7L46.0 59.0L153.3 59.2L153.9 60.2ZM7.0 148.2L1.0 148.0L0.0 147.2L26.0 122.9L56.0 97.5L56.6 98.2L56.8 117.2L58.0 117.6L178.9 118.2L148.0 147.9Z"/></svg>
+      <span>Paris, © 2026</span>
+      <a href="https://www.instagram.com/elys1um.system/" target="_blank" rel="noopener">Instagram</a>
       <a href="mailto:elys1um.techno.collective@gmail.com">Nous écrire</a>
-      <span>© 2026</span>
     </div>
   </div>
 </footer>
 
 <script>
 (function () {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const root = document.documentElement;
-  const css = (n) => getComputedStyle(root).getPropertyValue(n).trim();
-  const HOUSES = {
-    aether: { color: css('--aether'), name: 'Aethercore' },
-    mycelium: { color: css('--mycelium'), name: 'Mycelium' },
-    solaris: { color: css('--solaris'), name: 'Solaris' }
-    };
-  const BASE = css('--accent');
+  // Mouvement réduit : le Core reste fixe
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.core').forEach(s => s.pauseAnimations());
 
-  function hexToRgb(h) {
-    h = h.replace('#', '');
-    if (h.length === 3) h = h.split('').map(c => c + c).join('');
-    const n = parseInt(h, 16);
-    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  }
-  let target = hexToRgb(BASE), current = target.slice();
-  const rgba = (a) => `rgba(${current[0] | 0},${current[1] | 0},${current[2] | 0},${a})`;
-
-  /* ---------- Hero: the breach ---------- */
-  const cv = document.getElementById('breach');
-  const ctx = cv.getContext('2d');
-  let W = 0, H = 0, dpr = 1, crack = [], branches = [], parts = [], t0 = performance.now();
-
-  // les particules portent les couleurs des trois Maisons
-  const TINTS = Object.values(HOUSES).map(h => hexToRgb(h.color).join(','));
-  function rnd(a, b) { return a + Math.random() * (b - a); }
-  function buildCrack() {
-    crack = [];
-    const segs = 34;
-    let x = 0;
-    for (let i = 0; i <= segs; i++) {
-      const y = i / segs;
-      x += rnd(-1, 1) * 0.018;
-      x *= 0.86;
-      crack.push({ x, y, j: rnd(0, Math.PI * 2) });
-    }
-    branches = [];
-    for (let i = 0; i < 9; i++) {
-      const s = Math.floor(rnd(4, segs - 4));
-      const dir = Math.random() < 0.5 ? -1 : 1;
-      const pts = [{ dx: 0, dy: 0 }];
-      let dx = 0, dy = 0;
-      const n = Math.floor(rnd(3, 6));
-      for (let k = 0; k < n; k++) { dx += dir * rnd(0.01, 0.035); dy += rnd(-0.02, 0.03); pts.push({ dx, dy }); }
-      branches.push({ s, pts });
-    }
-  }
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const r = cv.getBoundingClientRect();
-    W = r.width; H = r.height;
-    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function spawn() {
-    const side = Math.random() < 0.5 ? -1 : 1;
-    return { x: W / 2 + side * rnd(W * 0.08, W * 0.55), y: rnd(0, H), v: rnd(0.15, 0.6), life: 1, s: rnd(0.8, 2.2), c: TINTS[Math.floor(Math.random() * TINTS.length)] };
-  }
-
-  function frame(now) {
-    const t = (now - t0) / 1000;
-    for (let i = 0; i < 3; i++) current[i] += (target[i] - current[i]) * 0.05;
-    ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#05060b'; ctx.fillRect(0, 0, W, H);
-    const cx = W / 2, cy = H * 0.46;
-    const open = 0.75 + 0.25 * Math.sin(t * 0.7);
-
-    // radial core glow
-    const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.55);
-    g.addColorStop(0, rgba(0.42 * open));
-    g.addColorStop(0.35, rgba(0.13));
-    g.addColorStop(1, 'rgba(5,6,11,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-
-    // soft energy rings
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 3; i++) {
-      const p = ((t * 0.08 + i / 3) % 1);
-      ctx.strokeStyle = rgba(0.28 * (1 - p));
-      const r = 40 + p * W * 0.42;
-      ctx.beginPath(); ctx.ellipse(cx, cy, r, r * 0.3, 0, 0, Math.PI * 2); ctx.stroke();
-    }
-
-    // particles drifting toward the fracture
-    if (parts.length < 90) parts.push(spawn());
-    for (let i = parts.length - 1; i >= 0; i--) {
-      const p = parts[i];
-      const dx = cx - p.x;
-      p.x += Math.sign(dx) * p.v * (1 + 2 / (Math.abs(dx) / 80 + 1));
-      p.y += Math.sin(t * 0.8 + i) * 0.15;
-      if (Math.abs(dx) < 8) p.life -= 0.06;
-      ctx.fillStyle = `rgba(${p.c},${Math.max(0, Math.min(1, Math.abs(dx) / 60) * 0.85 * p.life)})`;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.s * 0.7, 0, Math.PI * 2); ctx.fill();
-      if (p.life <= 0) parts[i] = spawn();
-    }
-
-    // the fracture
-    const top = H * 0.04, len = H * 0.86, amp = Math.min(W, 900);
-    const pts = crack.map(c => [cx + (c.x + Math.sin(t * 1.7 + c.j) * 0.0016) * amp, top + c.y * len]);
-    const stroke = (w, col, blur) => {
-      ctx.save(); ctx.lineJoin = 'miter'; ctx.lineWidth = w; ctx.strokeStyle = col; ctx.shadowBlur = blur; ctx.shadowColor = rgba(1);
-      ctx.beginPath(); pts.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore();
-    };
-    // aperture: a thin lens of light around the crack
-    ctx.save();
-    ctx.beginPath();
-    pts.forEach((p, i) => { const k = Math.sin((i / (pts.length - 1)) * Math.PI); const w = 2 + k * 16 * open; i ? ctx.lineTo(p[0] - w, p[1]) : ctx.moveTo(p[0] - w, p[1]); });
-    for (let i = pts.length - 1; i >= 0; i--) { const k = Math.sin((i / (pts.length - 1)) * Math.PI); const w = 2 + k * 16 * open; ctx.lineTo(pts[i][0] + w, pts[i][1]); }
-    ctx.closePath();
-    const lg = ctx.createLinearGradient(cx - 30, 0, cx + 30, 0);
-    lg.addColorStop(0, rgba(0)); lg.addColorStop(0.5, rgba(0.55)); lg.addColorStop(1, rgba(0));
-    ctx.fillStyle = lg; ctx.shadowBlur = 40; ctx.shadowColor = rgba(0.9); ctx.fill();
-    ctx.restore();
-    stroke(6, rgba(0.5), 30);
-    stroke(1.6, 'rgba(240,238,255,0.95)', 12);
-
-    // branches
-    branches.forEach((b, bi) => {
-      const o = pts[b.s];
-      const flick = 0.35 + 0.65 * Math.max(0, Math.sin(t * 2 + bi * 1.3));
-      ctx.save(); ctx.lineWidth = 1; ctx.strokeStyle = rgba(0.6 * flick); ctx.shadowBlur = 10; ctx.shadowColor = rgba(1);
-      ctx.beginPath(); b.pts.forEach((q, i) => { const x = o[0] + q.dx * amp, y = o[1] + q.dy * len; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }); ctx.stroke(); ctx.restore();
-    });
-
-    if (!reduce) requestAnimationFrame(frame);
-  }
-
-  buildCrack(); resize();
-  window.addEventListener('resize', () => { resize(); if (reduce) frame(performance.now()); });
-  requestAnimationFrame(frame);
-
-  /* ---------- House activation: hovering a Maison recolors the whole system ---------- */
-  function activate(key) {
-    const h = HOUSES[key];
-    target = hexToRgb(h ? h.color : BASE);
-    root.style.setProperty('--accent', h ? h.color : BASE);
-    document.querySelectorAll('.house').forEach(el => el.classList.toggle('on', el.dataset.house === key));
-  }
-  document.querySelectorAll('.house').forEach(el => {
-    el.addEventListener('mouseenter', () => activate(el.dataset.house));
-    el.addEventListener('focus', () => activate(el.dataset.house));
-    el.addEventListener('click', () => activate(el.dataset.house));
-  });
-  document.querySelector('.houses').addEventListener('mouseleave', () => activate(null));
-
-
-
-  /* ---------- Reveal on scroll (content stays visible without JS) ---------- */
-  document.querySelectorAll('.step').forEach((el, i) => el.style.setProperty('--i', i));
-  if (!reduce && 'IntersectionObserver' in window) {
-    const els = document.querySelectorAll('section.block h2, .negations, .manifest-side, .origin > div, .house, .step, .cycle > *, .channel, .past-item, .foot-mantra, .houses-head p');
-    const vh = window.innerHeight;
-    const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
-    els.forEach(el => {
-      if (el.getBoundingClientRect().top < vh) return; // already on screen: leave as is
-      const sib = el.parentElement ? Array.from(el.parentElement.children).indexOf(el) : 0;
-      el.style.setProperty('--d', (Math.min(sib, 4) * 0.08) + 's');
-      el.classList.add('rv'); io.observe(el);
-    });
-    document.documentElement.classList.add('js-anim');
-  }
-
-  /* ---------- Photos : agrandissement (sans JS, le lien ouvre l'image) ---------- */
+  // Photos : agrandissement (sans JS, le lien ouvre l'image)
   const viewer = document.querySelector('.viewer');
-  if (viewer && viewer.showModal) {
-    document.querySelectorAll('.shots a').forEach(a => a.addEventListener('click', (e) => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-      e.preventDefault();
-      const big = viewer.querySelector('img');
-      big.src = a.href; big.alt = a.querySelector('img').alt;
-      viewer.querySelector('span').textContent = a.querySelector('span').textContent;
-      viewer.showModal();
-    }));
-    viewer.addEventListener('click', (e) => { if (e.target === viewer || e.target.tagName === 'BUTTON') viewer.close(); });
-    viewer.addEventListener('close', () => viewer.querySelector('img').removeAttribute('src'));
-  }
+  if (!viewer || !viewer.showModal) return;
+  document.querySelectorAll('.shots a').forEach(a => a.addEventListener('click', (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const big = viewer.querySelector('img');
+    big.src = a.href; big.alt = a.querySelector('img').alt;
+    viewer.querySelector('span').textContent = a.querySelector('span').textContent;
+    viewer.showModal();
+  }));
+  viewer.addEventListener('click', (e) => { if (e.target === viewer || e.target.tagName === 'BUTTON') viewer.close(); });
+  viewer.addEventListener('close', () => viewer.querySelector('img').removeAttribute('src'));
 })();
 </script>
-
 </body>
 </html>

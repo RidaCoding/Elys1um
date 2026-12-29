@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ΞLYS1UM · Liens</title>
+<meta name="description" content="Billetterie, site et contact du collectif ΞLYS1UM.">
+<meta name="theme-color" content="#05060b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;500;800&family=IBM+Plex+Sans:wght@300;400;500&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Page de liens pour la bio Instagram. Mêmes couleurs et polices que la page d'accueil. */
+:root {
+  --void: #05060b;
+  --deep: #0a0c15;
+  --line-strong: rgba(196, 204, 255, 0.26);
+  --text: #e9eaf4;
+  --muted: #8d91ab;
+  --accent: #b9a8ff;
+  --solaris: #ffc24a;
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--void); }
+body {
+  margin: 0; min-height: 100vh; min-height: 100svh; display: grid; place-items: center;
+  background: radial-gradient(ellipse 90% 50% at 50% 0, rgba(185, 168, 255, .2), transparent) no-repeat var(--void);
+  color: var(--text); font-family: var(--f-body); font-weight: 300; line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+main { width: 100%; max-width: 480px; padding: 48px max(20px, env(safe-area-inset-left, 0px)) 40px; display: grid; gap: 36px; }
+header { display: grid; gap: 16px; justify-items: center; text-align: center; }
+h1 { margin: 0; display: inline-flex; align-items: center; gap: .08em; font-family: var(--f-display); font-weight: 800; font-size: 40px; line-height: 1; letter-spacing: .04em; }
+.xi { display: inline-flex; flex-direction: column; justify-content: space-between; width: .72em; height: .72em; margin-right: .04em; }
+.xi i { display: block; height: .12em; background: currentColor; }
+.xi i:nth-child(2) { margin-inline: .12em; }
+.one { color: var(--accent); }
+p { margin: 0; }
+.mono { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+header p, footer { color: var(--muted); }
+
+nav { display: grid; gap: 12px; }
+.link {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px;
+  padding: 20px; min-height: 84px; text-decoration: none; color: var(--text);
+  background: var(--deep); border: 1px solid var(--line-strong);
+  transition: border-color .2s, transform .2s;
+}
+.link:hover { border-color: var(--accent); transform: translateY(-2px); }
+.link:active { transform: none; }
+.link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.link strong { display: block; font-family: var(--f-display); font-weight: 500; font-size: 18px; line-height: 1.25; }
+.link small { display: block; margin-top: 6px; font-size: 14px; color: #c5c8db; overflow-wrap: anywhere; }
+.link svg { width: 20px; height: 20px; }
+.ticket { background: var(--solaris); border-color: var(--solaris); color: var(--void); padding-block: 26px; }
+.ticket:hover { border-color: var(--text); }
+.ticket strong { font-weight: 800; font-size: 24px; margin-top: 8px; }
+.ticket small { color: var(--void); font-weight: 500; }
+.ticket .mono { font-weight: 600; }
+footer { text-align: center; }
+@media (prefers-reduced-motion: reduce) { .link { transition: none; } .link:hover { transform: none; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 aria-label="ΞLYS1UM"><span class="xi" aria-hidden="true"><i></i><i></i><i></i></span><span aria-hidden="true">LYS<span class="one">1</span>UM</span></h1>
+    <p>Collectif de musique électronique · Paris</p>
+  </header>
+
+  <nav aria-label="Liens">
+    <!-- Prochain événement : changer ici le lien Shotgun, le nom et le line-up -->
+    <a class="link ticket" href="https://shotgun.live/events/elysium-solaris-die-klar-dj-ratz-alligaly-more?utm_source=ig&amp;utm_medium=social&amp;utm_content=link_in_bio">
+      <span>
+        <span class="mono">Billetterie Shotgun</span>
+        <strong>SOLARIS</strong>
+        <small>Die Klar, DJ Ratz, Alligaly &amp; more</small>
+      </span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="link" href="/">
+      <span><strong>Le site</strong><small>Le collectif, les Maisons, l’agenda</small></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="link" href="mailto:elys1um.techno.collective@gmail.com">
+      <span><strong>Contact</strong><small>elys1um.techno.collective@gmail.com</small></span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 5h18v14H3z"/><path d="M3 6l9 7 9-7"/></svg>
+    </a>
+  </nav>
+
+  <footer>We open portals. You cross them.</footer>
+</main>
+</body>
+</html>

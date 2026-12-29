@@ -5,3 +5,4 @@ Site statique d'une page : tout est dans `index.html`.
 - Hébergement : Netlify, branché sur ce dépôt GitHub. Chaque modification poussée sur la branche `main` est publiée automatiquement en 1 minute environ.
 - Modifier le site : demander à Claude dans le projet « Elysium system », qui modifie `index.html` et pousse la modification.
 - Photos (Fragments) : à ajouter dans un dossier `images/`.
+- Page de liens pour la bio Instagram : `links/index.html`, en ligne sur `/links/`. Mettre à jour le lien Shotgun à chaque nouvel événement.

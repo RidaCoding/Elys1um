@@ -199,6 +199,12 @@ a.channel:hover { background: var(--panel); }
 .frag canvas { width: 100%; height: 100%; display: block; }
 .frag span { position: absolute; left: 12px; bottom: 10px; color: var(--muted); font-family: var(--f-mono); font-size: 11px; letter-spacing: .12em; }
 
+/* Contact */
+.contact { display: grid; gap: 28px; justify-items: start; }
+.contact > p { color: #c5c8db; max-width: 48ch; }
+.mail { font-family: var(--f-display); font-weight: 300; font-size: clamp(17px, 3.2vw, 38px); line-height: 1.25; text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 8px; max-width: 100%; overflow-wrap: anywhere; transition: color .3s, border-color .6s; }
+.mail:hover { color: var(--accent); }
+
 /* Footer */
 footer { padding-block: 80px 48px; }
 .foot { display: grid; gap: 40px; }
@@ -260,6 +266,7 @@ footer { padding-block: 80px 48px; }
       <a class="mono" href="#maisons">Maisons</a>
       <a class="mono" href="#protocole">Protocole</a>
       <a class="mono" href="#signal">Agenda</a>
+      <a class="mono" href="#contact">Contact</a>
     </nav>
     
   </div>
@@ -465,6 +472,20 @@ footer { padding-block: 80px 48px; }
       </div>
     </div>
   </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="eyebrow mono"><b>//</b> Contact</div>
+      <div class="contact">
+        <h2>Entrer en contact.</h2>
+        <p>Artistes, lieux, partenaires, presse ou simple question : écris-nous par e-mail.</p>
+        <a class="mail" href="mailto:elys1um.techno.collective@gmail.com">elys1um<wbr>.techno<wbr>.collective<wbr>@gmail.com</a>
+        <div class="btns">
+          <a class="btn primary mono" href="mailto:elys1um.techno.collective@gmail.com">Nous écrire</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -473,6 +494,7 @@ footer { padding-block: 80px 48px; }
     <div class="foot-row mono">
       <span>ΞLYS1UM Collective · Paris</span>
       <a href="https://www.instagram.com/elys1um.system/" target="_blank" rel="noopener">Instagram @elys1um.system</a>
+      <a href="mailto:elys1um.techno.collective@gmail.com">Nous écrire</a>
       <span>© 2026</span>
     </div>
   </div>

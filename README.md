@@ -7,3 +7,4 @@ Site statique d'une page : tout est dans `index.html`.
 - Photos (section Fragments) : un dossier par soirée dans `images/`, avec une grande version et une miniature `-s` par photo.
 - Page de liens pour la bio Instagram : `links/index.html`, en ligne sur `/links/`. Mettre à jour le lien Shotgun à chaque nouvel événement.
 - Prochain événement : section `#agenda` de `index.html` et bouton de l’accueil, affiche dans `images/`. À mettre à jour en même temps que `/links/`.
+- Événements passés : section `#passes` de `index.html`, le plus récent en premier. Y déplacer chaque soirée une fois terminée.
